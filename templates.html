@@ -18,7 +18,7 @@ canvas{max-width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25);background:#fff}
 .warn{color:#b00020;font-size:12px;min-height:16px}small{color:#777}
 .filters{display:flex;gap:8px;flex-wrap:wrap;padding:6px 4vw}.filters button.on{background:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:10px 4vw 30px}
-.card{background:#fff;border:1px solid #e4ddcf;border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;padding:0}
+.card{background:#fff;border:1px solid #e4ddcf;border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;align-items:stretch}.card img{flex:none}
 .card img{width:100%;display:block;object-fit:cover;background:#eee}.card .meta{padding:10px 12px;min-height:58px}.card .meta b{font-family:Georgia,serif}
 .card .meta small{display:block}.card:hover{outline:2px solid var(--gold)}.hidden{display:none}
 
@@ -2405,6 +2405,13 @@ function qrIn(ctx,z,W,H,url){const[x,y,w,h]=zr(z,W,H);ctx.fillStyle="#fff";ctx.f
  try{const q=qrcode(0,"M");q.addData(url||"https://elmori.ca");q.make();const n=q.getModuleCount();const s=Math.min(w,h)*0.86/n;const ox=x+(w-s*n)/2,oy=y+(h-s*n)/2;
   ctx.fillStyle="#111";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))ctx.fillRect(ox+c*s,oy+r*s,Math.ceil(s),Math.ceil(s));}
  catch(e){ctx.fillStyle="#111";ctx.font="bold 20px Arial";ctx.textAlign="center";ctx.fillText("QR",x+w/2,y+h/2)}}
+
+function tableIn(ctx,headers,rows,z,W,H,o){o=o||{};const[x,y,w,h]=zr(z,W,H);const lh=o.lh||30;const fam="Arial,sans-serif";
+ const cols=[0,0.59,0.77,1];ctx.fillStyle=zink(o);ctx.textBaseline="top";
+ const cell=(txt,ci,row,bold,align)=>{const cx=x+cols[ci]*w,cw=(cols[ci+1]-cols[ci])*w;fitFont(ctx,txt,bold?"bold":"normal",fam,o.size||20,cw-12);
+  ctx.textAlign=align||"left";const tx=align==="right"?cx+cw-6:align==="center"?cx+cw/2:cx+6;ctx.fillText(txt,tx,y+row*lh)};
+ headers.forEach((hd,ci)=>cell(hd,ci,0,true,ci===0?"left":ci===1?"center":"right"));
+ rows.forEach((r,ri)=>{cell(r[0],0,ri+1,false);cell(r[1],1,ri+1,false,"center");cell(r[2],2,ri+1,false,"right")});}
 function items(p){return p.services.slice(0,4).map(s=>{const parts=s.split("|");return{name:parts[0].trim(),price:parseFloat((parts[1]||"0").replace(/[^0-9.]/g,""))||0}})}
 function draw(){if(!cur||!bgImg.complete||!bgImg.naturalWidth)return;$("warn").textContent="";
  const cv=$("cv"),ctx=cv.getContext("2d");const scale=2;cv.width=cur.previewPx[0]*scale;cv.height=cur.previewPx[1]*scale;
@@ -2441,7 +2448,7 @@ function draw(){if(!cur||!bgImg.complete||!bgImg.naturalWidth)return;$("warn").t
    textIn(ctx,"RECEIPT",Z["R2-TITLE"],W,H,{serif:true,bold:true,size:40*S,key:"R2-TITLE"});
    linesIn(ctx,["Receipt #: 1001        Date: ____","Received from: Client Name",p.biz+" · "+p.phone],Z["R3-META"],W,H,{size:20*S,lh:28*S});
    const it=items(p),sub=it.reduce((a,i)=>a+i.price,0),hst=sub*0.13;
-   linesIn(ctx,["Description            Amount",...it.map(i=>i.name+"            $"+i.price.toFixed(2))],Z["R4-ITEMS"],W,H,{size:20*S,lh:30*S,boldFirst:true});
+   tableIn(ctx,["Description","","Amount"],it.map(i=>[i.name,"","$"+i.price.toFixed(2)]),Z["R4-ITEMS"],W,H,{size:20*S,lh:34*S});
    linesIn(ctx,["Subtotal  $"+sub.toFixed(2),"HST 13%  $"+hst.toFixed(2),"Total Paid  $"+(sub+hst).toFixed(2)],Z["R5-TOTAL"],W,H,{size:20*S,lh:28*S});
    textIn(ctx,"Payment method: Card · Thank you!",Z["R6-PAYMENT"],W,H,{size:18*S});
    textIn(ctx,p.biz+"  ·  "+p.phone+"  ·  "+p.email,Z["R7-FOOTER"],W,H,{size:18*S,align:"center"});}
@@ -2454,7 +2461,7 @@ function draw(){if(!cur||!bgImg.complete||!bgImg.naturalWidth)return;$("warn").t
    linesIn(ctx,[p.biz,p.phone+" · "+p.email,p.web+" · "+p.addr],Z["I3-BILL-TO"],W,H,{size:20*S,lh:28*S,boldFirst:true});
    linesIn(ctx,["Bill to: Client Name","Invoice #: 1001","Date: ____   Due: ____"],Z["I4-INVOICE-META"],W,H,{size:20*S,lh:28*S});
    const it=items(p),sub=it.reduce((a,i)=>a+i.price,0),hst=sub*0.13;
-   linesIn(ctx,["Description            Qty    Amount",...it.map(i=>i.name+"            1    $"+i.price.toFixed(2))],Z["I5-TABLE"],W,H,{size:20*S,lh:30*S,boldFirst:true});
+   tableIn(ctx,["Description","Qty","Amount"],it.map(i=>[i.name,"1","$"+i.price.toFixed(2)]),Z["I5-TABLE"],W,H,{size:20*S,lh:34*S});
    linesIn(ctx,["Subtotal  $"+sub.toFixed(2),"HST 13%  $"+hst.toFixed(2),"Total  $"+(sub+hst).toFixed(2)],Z["I6-TOTALS"],W,H,{size:20*S,lh:28*S});
    textIn(ctx,"Payment due on receipt. Thank you!",Z["I7-PAYMENT-TERMS"],W,H,{size:18*S});
    textIn(ctx,p.biz+"  ·  "+p.phone+"  ·  "+p.email,Z["I8-FOOTER-CONTACT"],W,H,{size:18*S,align:"center"});}}
