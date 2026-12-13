@@ -27,7 +27,12 @@ with sync_playwright() as playwright:
         for width in [1440, 390, 320, 820, 1280]:
             page.set_viewport_size(dict(width=width, height=850))
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), width
-            assert page.locator("footer").evaluate("f=>getComputedStyle(f).position==='fixed'")
+            assert page.locator("footer").evaluate("""f => {
+                const top = f.getBoundingClientRect().top;
+                return ['relative', 'static'].includes(getComputedStyle(f).position)
+                    && ['main', '#sound-toggle'].every(selector =>
+                        document.querySelector(selector).getBoundingClientRect().bottom <= top);
+            }""")
         page.click("#front")
         assert not status.inner_text(), status.inner_text()
         page.click("#back")
