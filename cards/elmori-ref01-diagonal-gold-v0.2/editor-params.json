@@ -1,0 +1,330 @@
+{
+  "templateId": "elmori-ref01-diagonal-gold",
+  "openOn": "click on the template thumbnail in the Business Card page opens this editor",
+  "layout": {
+    "orientation": {
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    "sides": [
+      "front",
+      "back"
+    ],
+    "previewZoom": {
+      "min": 0.5,
+      "max": 3.0,
+      "step": 0.25,
+      "default": 1.0,
+      "note": "zoom changes the preview only; zones are fractions of the trim box"
+    },
+    "guides": {
+      "show": [
+        "bleed",
+        "trim",
+        "safe"
+      ],
+      "source": "template.json guides",
+      "safeIn": 0.2,
+      "bleedIn": 0.125
+    }
+  },
+  "background": {
+    "dark": {
+      "label": "Background colour",
+      "presets": {
+        "black": [
+          "#050505",
+          "#1c1c1c",
+          "#3a3a3a"
+        ],
+        "charcoal": [
+          "#141518",
+          "#2c2e33",
+          "#4a4d54"
+        ],
+        "navy": [
+          "#040a18",
+          "#11203f",
+          "#2a3d66"
+        ],
+        "green": [
+          "#03120c",
+          "#0f2e22",
+          "#24503e"
+        ],
+        "burgundy": [
+          "#14040a",
+          "#3a0f1d",
+          "#5e2235"
+        ]
+      },
+      "default": "black",
+      "custom": true,
+      "rule": "custom pick -> [25% lightness, pick, pick +18% lightness]; dark and glossy bands follow it"
+    },
+    "metal": {
+      "label": "Metal",
+      "presets": {
+        "gold": [
+          "#6b4c18",
+          "#a07a2c",
+          "#d8b25a",
+          "#fff0b8",
+          "#f0cf7c",
+          "#b98d34",
+          "#6e5019"
+        ],
+        "silver": [
+          "#4a4d52",
+          "#8b9096",
+          "#c9ced4",
+          "#ffffff",
+          "#dde1e6",
+          "#9aa0a7",
+          "#4c4f54"
+        ],
+        "rose": [
+          "#6e3b2e",
+          "#a8685a",
+          "#d9a08f",
+          "#ffe3d8",
+          "#ecb9a8",
+          "#b4766a",
+          "#6f3d31"
+        ],
+        "copper": [
+          "#5a2e12",
+          "#94552a",
+          "#c8834d",
+          "#ffd2a8",
+          "#e29a62",
+          "#a5602f",
+          "#5c3013"
+        ]
+      },
+      "default": "gold",
+      "appliesTo": [
+        "front bands",
+        "back metal field",
+        "back bands"
+      ],
+      "linkedTextDefaults": {
+        "gold": "#D9B25A",
+        "silver": "#D7DBE0",
+        "rose": "#E3AE9D",
+        "copper": "#D8955C"
+      }
+    },
+    "implementation": "base SVG gradient stops; art_ref01.svg(side, orient, accent, bg, g)"
+  },
+  "typography": {
+    "toolbar": "floating toolbar separate from the card; acts on the selected text zone",
+    "fontFamilies": [
+      {
+        "id": "Anton",
+        "role": "display caps",
+        "tested": true
+      },
+      {
+        "id": "Poppins",
+        "weights": [
+          300,
+          400,
+          500,
+          700
+        ],
+        "role": "body",
+        "tested": true
+      },
+      {
+        "id": "Great Vibes",
+        "role": "script name",
+        "tested": true
+      },
+      {
+        "id": "Pinyon Script",
+        "role": "script name",
+        "tested": true
+      },
+      {
+        "id": "Montserrat",
+        "role": "body/display",
+        "tested": false
+      },
+      {
+        "id": "Playfair Display",
+        "role": "luxury serif",
+        "tested": false
+      },
+      {
+        "id": "Cinzel",
+        "role": "luxury caps",
+        "tested": false
+      },
+      {
+        "id": "Vazirmatn",
+        "role": "Persian",
+        "tested": false,
+        "note": "needs RTL handling: mirror right/left alignment"
+      }
+    ],
+    "size": {
+      "control": "slider + stepper",
+      "unit": "pt",
+      "boundsFrom": "zone sizePt [default,min,max]"
+    },
+    "colour": {
+      "custom": true,
+      "guard": "warn when contrast with the background under the zone < 3:1"
+    },
+    "tracking": {
+      "min": 0,
+      "max": 0.3,
+      "step": 0.01,
+      "unit": "em"
+    },
+    "case": [
+      "as typed",
+      "UPPER"
+    ],
+    "overflow": "auto-shrink to min size; then the field turns red and export is blocked; text is clipped to its zone and never drawn outside it"
+  },
+  "fields": {
+    "fixed": [
+      "company",
+      "name"
+    ],
+    "optional": [
+      "tagline",
+      "title"
+    ],
+    "contacts": {
+      "default": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "maxRows": 5,
+      "behaviour": "rows stack in the contacts zone; more rows = smaller rows; one shared font size for all rows"
+    }
+  },
+  "drag": {
+    "movable": [
+      "logo",
+      "company",
+      "tagline",
+      "name",
+      "title",
+      "divider",
+      "contacts",
+      "qr"
+    ],
+    "safeMarginIn": 0.2,
+    "clamp": "editor-core.js clampToSafe(): a dragged element stops at the 0.2 in safe line, never closer to trim",
+    "noOverlap": "editor-core.js moveElement(): a drop onto another element is shortened to the last free position or rejected",
+    "resize": "editor-core.js resizeElement(): same clamp + overlap rules",
+    "snap": {
+      "toCentreLines": true,
+      "toSafeLine": true,
+      "thresholdIn": 0.04
+    }
+  },
+  "qr": {
+    "enabled": {
+      "default": false,
+      "toggle": true
+    },
+    "payload": {
+      "options": [
+        "auto",
+        "vcard",
+        "website"
+      ],
+      "default": "auto",
+      "autoRule": "vCard from the customer's own fields if module >= 0.40 mm at print size, else compact vCard, else website URL"
+    },
+    "styles": {
+      "dark": "dark modules, no box; for light backgrounds",
+      "light": "light (white or gold) modules, no box; for dark backgrounds. Inverted code: read by iPhone Camera and Google Lens; some old scanner apps do not",
+      "box": "dark modules on a white plate with a 4-module quiet zone; works on any background"
+    },
+    "guard": "a style is blocked when module colour vs. background under the zone < 4:1; tests/report.json qr lists the result per layout",
+    "quietZoneModules": 4,
+    "minSizeMm": 15,
+    "perLayoutAllowedStyles": {
+      "horizontal": [
+        "dark",
+        "box"
+      ],
+      "vertical": [
+        "dark",
+        "box"
+      ]
+    },
+    "colors": {
+      "dark": [
+        "#141414",
+        "#0B1A33",
+        "#3A2A0A"
+      ],
+      "light": [
+        "#FFFFFF",
+        "#F3E7C4"
+      ],
+      "plate": [
+        "#FFFFFF",
+        "#FFF8E8"
+      ]
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "move": {
+      "min": -0.02,
+      "max": 0.08,
+      "step": 0.01,
+      "meaning": "slide bands along the diagonal; positive = away from text"
+    },
+    "rotate": {
+      "min": -4,
+      "max": 4,
+      "step": 0.5,
+      "unit": "deg"
+    },
+    "default": {
+      "front-horizontal": {
+        "move": 0.0,
+        "rotate": 0.0
+      },
+      "back-horizontal": {
+        "move": 0.14,
+        "rotate": 0.0
+      },
+      "front-vertical": {
+        "move": 0.0,
+        "rotate": 0.0
+      },
+      "back-vertical": {
+        "move": 0.0,
+        "rotate": 0.0
+      }
+    },
+    "guard": "tested range: text keeps contrast >= 3:1 against the background at every extreme (tests/report.json graphicRange)"
+  },
+  "export": {
+    "print": "PDF/PNG 300 dpi with 0.125 in bleed; CMYK conversion at print step",
+    "screen": "JPEG preview, trimmed, rounded corners"
+  }
+}

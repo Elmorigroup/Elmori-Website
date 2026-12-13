@@ -1,0 +1,603 @@
+{
+  "id": "elmori-ref01-diagonal-gold",
+  "name": "Diagonal Gold",
+  "reference": "ref-01",
+  "version": "0.2-review",
+  "status": "awaiting-arash-approval",
+  "structureOnly": "redrawn from the reference structure; no sample text or logo copied; base art has no text/logo",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of the TRIM box, origin top-left",
+    "sizePt": "[default,min,max] points at print size",
+    "qrBox": "w=0: square, side = h * trim height",
+    "tracking": "em"
+  },
+  "print": {
+    "trimIn": [
+      3.5,
+      2.0
+    ],
+    "bleedIn": 0.125,
+    "safeIn": 0.2,
+    "safeNote": "0.2 in = 5.08 mm >= 0.5 cm rule",
+    "dpi": 300
+  },
+  "guides": {
+    "horizontal": {
+      "units": "fractions of trim box; trim = [0,0,1,1]",
+      "trimIn": [
+        3.5,
+        2.0
+      ],
+      "bleedIn": 0.125,
+      "safeIn": 0.2,
+      "bleed": [
+        -0.03571,
+        -0.0625,
+        1.07143,
+        1.125
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.05714,
+        0.1,
+        0.88571,
+        0.8
+      ],
+      "pxAt300dpi": {
+        "canvasWithBleed": [
+          1125.0,
+          675.0
+        ],
+        "trim": [
+          1050,
+          600
+        ],
+        "safeInset": 60.0
+      }
+    },
+    "vertical": {
+      "units": "fractions of trim box; trim = [0,0,1,1]",
+      "trimIn": [
+        2.0,
+        3.5
+      ],
+      "bleedIn": 0.125,
+      "safeIn": 0.2,
+      "bleed": [
+        -0.0625,
+        -0.03571,
+        1.125,
+        1.07143
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.1,
+        0.05714,
+        0.8,
+        0.88571
+      ],
+      "pxAt300dpi": {
+        "canvasWithBleed": [
+          675.0,
+          1125.0
+        ],
+        "trim": [
+          600,
+          1050
+        ],
+        "safeInset": 60.0
+      }
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "default": {
+      "front-horizontal": {
+        "move": 0.0,
+        "rotate": 0.0
+      },
+      "back-horizontal": {
+        "move": 0.14,
+        "rotate": 0.0
+      },
+      "front-vertical": {
+        "move": 0.0,
+        "rotate": 0.0
+      },
+      "back-vertical": {
+        "move": 0.0,
+        "rotate": 0.0
+      }
+    },
+    "range": {
+      "move": {
+        "min": -0.02,
+        "max": 0.08,
+        "step": 0.01,
+        "meaning": "slide bands along the diagonal; positive = away from text"
+      },
+      "rotate": {
+        "min": -4,
+        "max": 4,
+        "step": 0.5,
+        "unit": "deg"
+      }
+    }
+  },
+  "palette": {
+    "defaultBackground": "black",
+    "defaultMetal": "gold"
+  },
+  "fields": {
+    "company": {
+      "required": true
+    },
+    "tagline": {
+      "required": false
+    },
+    "name": {
+      "required": true
+    },
+    "title": {
+      "required": false
+    },
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "horizontal": {
+      "trimPx": [
+        1050,
+        600
+      ],
+      "front": {
+        "base": "base/front-horizontal.png",
+        "baseSvg": "base/front-horizontal.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.08,
+              0.22,
+              0.28,
+              0.32
+            ],
+            "fit": "contain",
+            "required": false
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.06,
+              0.575,
+              0.34,
+              0.1
+            ],
+            "field": "company",
+            "font": "Anton",
+            "sizePt": [
+              14,
+              9,
+              20
+            ],
+            "color": "#D9B25A",
+            "align": "center",
+            "tracking": 0.06,
+            "case": "upper"
+          },
+          "tagline": {
+            "type": "text",
+            "box": [
+              0.06,
+              0.69,
+              0.34,
+              0.05
+            ],
+            "field": "tagline",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              6.5,
+              5,
+              8
+            ],
+            "color": "#D9B25A",
+            "align": "center",
+            "tracking": 0.18,
+            "case": "upper",
+            "required": false
+          }
+        }
+      },
+      "back": {
+        "base": "base/back-horizontal.png",
+        "baseSvg": "base/back-horizontal.svg",
+        "zones": {
+          "name": {
+            "type": "text",
+            "box": [
+              0.4,
+              0.1,
+              0.54,
+              0.135
+            ],
+            "field": "name",
+            "font": "Anton",
+            "sizePt": [
+              18,
+              10,
+              22
+            ],
+            "color": "#141414",
+            "align": "right",
+            "tracking": 0.05,
+            "case": "upper"
+          },
+          "title": {
+            "type": "text",
+            "box": [
+              0.4,
+              0.245,
+              0.54,
+              0.06
+            ],
+            "field": "title",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              8,
+              6,
+              9
+            ],
+            "color": "#141414",
+            "align": "right",
+            "required": false
+          },
+          "divider": {
+            "type": "line",
+            "box": [
+              0.66,
+              0.325,
+              0.28,
+              0.01
+            ],
+            "strokePt": 0.75,
+            "color": "#141414"
+          },
+          "contacts": {
+            "type": "stack",
+            "box": [
+              0.42,
+              0.37,
+              0.52,
+              0.53
+            ],
+            "rowMaxH": 0.105,
+            "maxRows": 5,
+            "icon": {
+              "side": "right",
+              "diameter": 0.66,
+              "strokePt": 0.8,
+              "color": "#141414"
+            },
+            "text": {
+              "font": "Poppins-Regular",
+              "sizePt": [
+                7.5,
+                5.5,
+                8.5
+              ],
+              "color": "#141414",
+              "align": "right"
+            }
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.06,
+              0.1,
+              0.0,
+              0.3
+            ],
+            "optional": true,
+            "defaultStyle": "dark",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#141414",
+                "#0B1A33",
+                "#3A2A0A"
+              ],
+              "light": [
+                "#FFFFFF",
+                "#F3E7C4"
+              ],
+              "plate": [
+                "#FFFFFF",
+                "#FFF8E8"
+              ]
+            },
+            "whenEnabled": {
+              "graphic": {
+                "move": 0.1
+              }
+            },
+            "allowedStyles": [
+              "dark",
+              "box"
+            ],
+            "blockedStyles": [
+              "light"
+            ]
+          }
+        }
+      }
+    },
+    "vertical": {
+      "trimPx": [
+        600,
+        1050
+      ],
+      "front": {
+        "base": "base/front-vertical.png",
+        "baseSvg": "base/front-vertical.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.22,
+              0.575,
+              0.56,
+              0.17
+            ],
+            "fit": "contain",
+            "required": false
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.765,
+              0.8,
+              0.06
+            ],
+            "field": "company",
+            "font": "Anton",
+            "sizePt": [
+              15,
+              9,
+              20
+            ],
+            "color": "#D9B25A",
+            "align": "center",
+            "tracking": 0.06,
+            "case": "upper"
+          },
+          "tagline": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.83,
+              0.8,
+              0.03
+            ],
+            "field": "tagline",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              6.5,
+              5,
+              8
+            ],
+            "color": "#D9B25A",
+            "align": "center",
+            "tracking": 0.18,
+            "case": "upper",
+            "required": false
+          }
+        }
+      },
+      "back": {
+        "base": "base/back-vertical.png",
+        "baseSvg": "base/back-vertical.svg",
+        "zones": {
+          "name": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.06,
+              0.8,
+              0.08
+            ],
+            "field": "name",
+            "font": "Anton",
+            "sizePt": [
+              18,
+              10,
+              22
+            ],
+            "color": "#141414",
+            "align": "right",
+            "tracking": 0.05,
+            "case": "upper"
+          },
+          "title": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.145,
+              0.8,
+              0.04
+            ],
+            "field": "title",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              8,
+              6,
+              9
+            ],
+            "color": "#141414",
+            "align": "right",
+            "required": false
+          },
+          "divider": {
+            "type": "line",
+            "box": [
+              0.5,
+              0.198,
+              0.4,
+              0.006
+            ],
+            "strokePt": 0.75,
+            "color": "#141414"
+          },
+          "contacts": {
+            "type": "stack",
+            "box": [
+              0.26,
+              0.225,
+              0.64,
+              0.27
+            ],
+            "rowMaxH": 0.06,
+            "maxRows": 5,
+            "icon": {
+              "side": "right",
+              "diameter": 0.66,
+              "strokePt": 0.8,
+              "color": "#141414"
+            },
+            "text": {
+              "font": "Poppins-Regular",
+              "sizePt": [
+                7.5,
+                5.5,
+                8.5
+              ],
+              "color": "#141414",
+              "align": "right"
+            }
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.56,
+              0.52,
+              0.0,
+              0.19
+            ],
+            "optional": true,
+            "defaultStyle": "dark",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#141414",
+                "#0B1A33",
+                "#3A2A0A"
+              ],
+              "light": [
+                "#FFFFFF",
+                "#F3E7C4"
+              ],
+              "plate": [
+                "#FFFFFF",
+                "#FFF8E8"
+              ]
+            },
+            "whenEnabled": {
+              "graphic": {
+                "move": 0.1
+              }
+            },
+            "allowedStyles": [
+              "dark",
+              "box"
+            ],
+            "blockedStyles": [
+              "light"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "every text, logo, icon and QR stays >= 0.2 in inside trim; background and graphic run to the bleed edge",
+    "dragClamp": "dragging is clamped to the safe box; editor-core.js clampToSafe()",
+    "noOverlap": "an element may not be dropped onto another element; editor-core.js moveElement() rejects overlapping positions",
+    "overflow": "text shrinks to min size; if still too long the field is flagged and export is blocked; text is clipped to its zone",
+    "contacts": "rows stack top-down; max 5 rows; one shared font size; phone2/email2/instagram/fax addable; any row removable and reorderable",
+    "qr": "optional; three styles: dark (no box, light backgrounds), light (no box, dark backgrounds), box (white plate + 4-module quiet zone). Style is blocked when contrast with the background under the zone < 4:1"
+  },
+  "familyLinks": {
+    "family": "Diagonal Gold",
+    "cardTemplateId": "elmori-ref01-diagonal-gold",
+    "brandSet": {
+      "flyer": {
+        "templateId": "elmori-ref01-diagonal-gold-flyer",
+        "status": "planned",
+        "structure": "letter/A5: black field, gold diagonal band group across the top-right third; headline left on black"
+      },
+      "folder": {
+        "templateId": "elmori-ref01-diagonal-gold-folder",
+        "status": "planned",
+        "structure": "9x12 presentation folder: front = card front scaled, back = metal field with bands bottom-left; pocket die-line separate"
+      },
+      "rollup": {
+        "templateId": "elmori-ref01-diagonal-gold-rollup",
+        "status": "planned",
+        "structure": "33x80 in: band group top-right running down to mid height; logo + headline on black below"
+      },
+      "stationery": {
+        "templateId": "elmori-ref01-diagonal-gold-stationery",
+        "status": "planned",
+        "structure": "letterhead: thin band group top-right corner + gold footer rule; envelope #10: bands on flap corner"
+      },
+      "social": {
+        "templateId": "elmori-ref01-diagonal-gold-social",
+        "status": "planned",
+        "structure": "post 1080x1080, story 1080x1920, cover 1640x624: same bands, metal field for quote posts"
+      }
+    },
+    "rule": "same base motif, palette and font pairing; shown beside the chosen card as 'matching set'"
+  }
+}

@@ -1,0 +1,173 @@
+#business-cards:not(:target),
+main:has(#business-cards:target) > section {
+  display: none;
+}
+#business-cards {
+  padding-block: 28px 60px;
+  scroll-margin-top: 110px;
+}
+#business-cards h1 {
+  font: normal clamp(32px, 4vw, 56px) Georgia;
+  margin: 10px 0 24px;
+  letter-spacing: -0.03em;
+}
+.bc-grid,
+.bc-work {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.bc-work {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 34%);
+  align-items: start;
+}
+.bc-tile,
+.bc-form,
+.bc-proof {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 14px;
+  min-width: 0;
+}
+.bc-tile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  text-align: center;
+}
+.bc-tile strong,
+.bc-tile > a:first-child {
+  grid-column: 1/-1;
+}
+.bc-tile img {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+}
+.bc-tile a,
+.bc-work a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--gold);
+}
+.bc-tile a:hover,
+.bc-work a:hover {
+  color: var(--gold);
+}
+.bc-proof canvas {
+  display: block;
+  width: 100%;
+  margin: 16px auto;
+  touch-action: none;
+  cursor: grab;
+}
+.bc-proof canvas.portrait {
+  max-width: 310px;
+}
+.bc-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.bc-line > * {
+  min-width: 0;
+}
+.bc-form input:not([type="checkbox"]),
+.bc-form select,
+#business-cards button {
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  max-width: 100%;
+}
+.bc-form input:not([type="checkbox"]),
+.bc-form select {
+  width: 100%;
+}
+.bc-form label {
+  display: block;
+  flex: 1;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.bc-form input[type="color"] {
+  height: 44px;
+}
+#business-cards button:hover,
+#business-cards button[aria-pressed="true"] {
+  background: var(--contrast);
+  color: var(--opposite);
+}
+.bc-form button {
+  align-self: end;
+}
+.bc-proof small,
+.bc-form small {
+  color: var(--muted);
+}
+.bc-proof aside {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 12px;
+}
+@media (max-width: 800px) {
+  .bc-grid,
+  .bc-work {
+    grid-template-columns: 100%;
+  }
+  .bc-tile {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+  }
+  .bc-proof,
+  .bc-form {
+    padding: 12px;
+  }
+}
+@font-face {
+  font-family: Anton;
+  src: url(fonts/anton-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: GreatVibes;
+  src: url(fonts/great-vibes-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: Poppins-Light;
+  src: url(fonts/poppins-latin-300-normal.woff2);
+}
+@font-face {
+  font-family: Poppins-Regular;
+  src: url(fonts/poppins-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: Poppins-Medium;
+  src: url(fonts/poppins-latin-500-normal.woff2);
+}
+@media (max-width: 700px) {
+  #template-results:has(.bc-tile) {
+    grid-template-columns: 100%;
+  }
+}
+@media (min-width: 801px) and (min-height: 780px) {
+  .bc-proof {
+    position: sticky;
+    top: 12px;
+  }
+  .bc-proof canvas.portrait {
+    max-width: min(310px, 25vh);
+  }
+}
+.bc-tile img {
+  aspect-ratio: 1190/1450;
+  object-fit: contain;
+  background: #eee;
+}
