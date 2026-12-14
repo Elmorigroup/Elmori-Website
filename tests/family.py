@@ -11,24 +11,29 @@ with sync_playwright() as pw:
     page.on("response", lambda response: errors.append(response.url)
             if "/cards/" in response.url and response.status >= 400 else None)
     urls = []
-    designs = (0, 1, 2, 3, 5, 6, 11)
+    designs = range(12)
     for design in designs:
         if design == 0:
             page.goto("http://127.0.0.1:8030/index.html#business-cards")
         else:
             page.click("#allCards")
-        page.locator(f"#business-cards .bc-tile [data-design='{design}']").first.click()
+        tile = page.locator("#business-cards .bc-tile").nth(design)
+        gallery_urls = tile.locator("details a").evaluate_all("ls=>ls.map(a=>a.href)")
+        tile.locator("[data-design]").first.click()
         links = page.locator("#business-cards aside a")
         links.first.wait_for()
         assert links.count() == 8
-        urls += links.evaluate_all("links=>links.map(a=>a.href)")
+        assert gallery_urls == links.evaluate_all("links=>links.map(a=>a.href)")
+        if design == 4:
+            assert page.locator("#business-cards aside strong").inner_text() == "Related family · White Minimal Dots"
+        urls.extend(gallery_urls)
     sizes = {
         "flyer": [1725,2625], "folder": [2775,3675], "rollup": [3325,8025],
         "letterhead": [2625,3375], "env10": [2925,1313], "env9x12": [3675,2775],
         "post": [1080,1080], "story": [1080,1920],
     }
-    assert len(set(urls)) == len(designs) * len(sizes)
-    for url in urls:
+    assert len(set(urls)) == 11 * len(sizes)
+    for url in dict.fromkeys(urls):
         key = url.split("family=")[1].split("#")[0]
         has_message = "-" in key
         key = key.split("-")[-1]
@@ -74,6 +79,15 @@ with sync_playwright() as pw:
             page.check("#useQR")
             assert page.is_enabled("#style")
             assert not status.inner_text(), status.inner_text()
+            if "?family=qr-hero-" in url:
+                enabled = page.eval_on_selector_all("#style option", "os=>os.map(o=>!o.disabled)")
+                assert enabled == [True, False, True], (url, enabled)
+                if key == "env9x12":
+                    sender = page.get_by_label("Return address", exact=True)
+                    sender.fill("")
+                    assert "Add contact details" in status.inner_text()
+                    sender.fill("Sample return address")
+                    assert not status.inner_text()
         field = page.locator("#details input, #details textarea").first
         assert field.input_value().startswith("Sample")
         field.fill("Sample")

@@ -1,0 +1,293 @@
+{
+  "id": "elmori-ref04b-gold-frame-story",
+  "name": "Gold Frame · Social story 1080 x 1920 px",
+  "family": "elmori-ref04b-gold-frame",
+  "linkedCard": "elmori-ref04b-gold-frame",
+  "note": "",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 72 dpi (1 pt = 1 px for social)"
+  },
+  "print": {
+    "trimPx": [
+      1080,
+      1920
+    ],
+    "dpi": 72,
+    "bleedIn": 0.0,
+    "safePx": {
+      "l": 60,
+      "t": 250,
+      "r": 60,
+      "b": 340
+    }
+  },
+  "guides": {
+    "story": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        1080,
+        1920
+      ],
+      "dpi": 72,
+      "bleed": [
+        -0.0,
+        -0.0,
+        1.0,
+        1.0
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.05556,
+        0.13021,
+        0.88889,
+        0.69271
+      ],
+      "safeMarginPx": {
+        "l": 60,
+        "t": 250,
+        "r": 60,
+        "b": 340
+      },
+      "bleedIn": 0.0
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.03,
+        "max": 0.03,
+        "step": 0.01,
+        "unit": "in (x72 px for social)",
+        "meaning": "frame inset change"
+      },
+      "rotate": {
+        "min": 0,
+        "max": 0,
+        "step": 0,
+        "meaning": "not used"
+      }
+    },
+    "default": {
+      "front": {
+        "outer": 26,
+        "inner": 40
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "story": {
+      "trimPx": [
+        1080,
+        1920
+      ],
+      "front": {
+        "base": "base/story-front.png",
+        "baseSvg": "base/story-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.38,
+              0.15,
+              0.24,
+              0.1
+            ],
+            "fit": "contain",
+            "sampleColor": "#D9B25A"
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.12,
+              0.27,
+              0.76,
+              0.03
+            ],
+            "field": "company",
+            "font": "Anton",
+            "sizePt": [
+              40,
+              26,
+              48
+            ],
+            "color": "#D9B25A",
+            "align": "center",
+            "tracking": 0.12,
+            "case": "upper"
+          },
+          "headline": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.32,
+              0.84,
+              0.07
+            ],
+            "field": "headline",
+            "font": "Anton",
+            "sizePt": [
+              96,
+              52,
+              116
+            ],
+            "color": "#D9B25A",
+            "align": "center",
+            "case": "upper"
+          },
+          "subhead": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.4,
+              0.84,
+              0.03
+            ],
+            "field": "subhead",
+            "font": "Poppins-Light",
+            "sizePt": [
+              34,
+              22,
+              40
+            ],
+            "color": "#A89F8A",
+            "align": "center"
+          },
+          "body": {
+            "type": "paragraph",
+            "box": [
+              0.12,
+              0.44,
+              0.76,
+              0.09
+            ],
+            "align": "center",
+            "lineHeight": 1.4,
+            "field": "body",
+            "font": "Poppins-Light",
+            "sizePt": [
+              30,
+              22,
+              34
+            ],
+            "color": "#EDE7D6"
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.4,
+              0.55,
+              0.0,
+              0.11
+            ],
+            "optional": true,
+            "defaultStyle": "light",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#141414"
+              ],
+              "light": [
+                "#E2C27A",
+                "#FFFFFF"
+              ],
+              "plate": [
+                "#FFFFFF"
+              ]
+            },
+            "allowedStyles": [
+              "light",
+              "box"
+            ],
+            "blockedStyles": [
+              "dark"
+            ]
+          },
+          "message": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.68,
+              0.8,
+              0.035
+            ],
+            "field": "message",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              32,
+              20,
+              38
+            ],
+            "color": "#D9B25A",
+            "align": "center"
+          },
+          "handle": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.735,
+              0.8,
+              0.03
+            ],
+            "field": "handle",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              30,
+              20,
+              34
+            ],
+            "color": "#A89F8A",
+            "align": "center"
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

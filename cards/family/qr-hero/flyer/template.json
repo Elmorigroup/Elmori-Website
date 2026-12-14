@@ -1,0 +1,362 @@
+{
+  "id": "elmori-ref04c-qr-hero-flyer",
+  "name": "QR Hero · Flyer 5.5 x 8.5 in",
+  "family": "elmori-ref04c-qr-hero",
+  "linkedCard": "elmori-ref04c-qr-hero",
+  "note": "",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 300 dpi"
+  },
+  "print": {
+    "trimIn": [
+      5.5,
+      8.5
+    ],
+    "dpi": 300,
+    "bleedIn": 0.125,
+    "safeIn": 0.25
+  },
+  "guides": {
+    "flyer": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        1650.0,
+        2550.0
+      ],
+      "dpi": 300,
+      "bleed": [
+        -0.02273,
+        -0.01471,
+        1.04545,
+        1.02941
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.04545,
+        0.02941,
+        0.90909,
+        0.94118
+      ],
+      "safeMarginPx": {
+        "l": 75.0,
+        "t": 75.0,
+        "r": 75.0,
+        "b": 75.0
+      },
+      "bleedIn": 0.125,
+      "trimIn": [
+        5.5,
+        8.5
+      ],
+      "safeMarginIn": {
+        "l": 0.25,
+        "t": 0.25,
+        "r": 0.25,
+        "b": 0.25
+      }
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.005,
+        "max": 0.01,
+        "step": 0.005,
+        "meaning": "slide the gold panel edge; positive = away from the black-side text"
+      },
+      "rotate": {
+        "min": 0,
+        "max": 0,
+        "step": 0,
+        "meaning": "not used (panel edges stay straight; QR sits on the panel)"
+      }
+    },
+    "default": {
+      "front": {
+        "panels": [
+          [
+            "bottom",
+            0.7
+          ]
+        ]
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "flyer": {
+      "trimPx": [
+        1650.0,
+        2550.0
+      ],
+      "front": {
+        "base": "base/flyer-front.png",
+        "baseSvg": "base/flyer-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.08,
+              0.06,
+              0.16,
+              0.1
+            ],
+            "fit": "contain",
+            "sampleColor": "#D9B25A"
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.27,
+              0.075,
+              0.62,
+              0.035
+            ],
+            "field": "company",
+            "font": "Anton",
+            "sizePt": [
+              18,
+              11,
+              22
+            ],
+            "color": "#D9B25A",
+            "align": "left",
+            "tracking": 0.08,
+            "case": "upper"
+          },
+          "tagline": {
+            "type": "text",
+            "box": [
+              0.27,
+              0.115,
+              0.62,
+              0.02
+            ],
+            "field": "tagline",
+            "font": "Poppins-Light",
+            "sizePt": [
+              9,
+              7,
+              10
+            ],
+            "color": "#A89F8A",
+            "align": "left",
+            "tracking": 0.22,
+            "case": "upper"
+          },
+          "headline": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.22,
+              0.84,
+              0.07
+            ],
+            "field": "headline",
+            "font": "Anton",
+            "sizePt": [
+              42,
+              22,
+              52
+            ],
+            "color": "#D9B25A",
+            "align": "left",
+            "case": "upper"
+          },
+          "subhead": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.3,
+              0.84,
+              0.03
+            ],
+            "field": "subhead",
+            "font": "Poppins-Light",
+            "sizePt": [
+              13,
+              9,
+              16
+            ],
+            "color": "#A89F8A",
+            "align": "left"
+          },
+          "body": {
+            "type": "paragraph",
+            "box": [
+              0.08,
+              0.35,
+              0.84,
+              0.15
+            ],
+            "align": "left",
+            "lineHeight": 1.4,
+            "field": "body",
+            "font": "Poppins-Light",
+            "sizePt": [
+              11,
+              8,
+              13
+            ],
+            "color": "#EDE7D6"
+          },
+          "message": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.53,
+              0.84,
+              0.035
+            ],
+            "field": "message",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              14,
+              10,
+              17
+            ],
+            "color": "#D9B25A",
+            "align": "left"
+          },
+          "divider": {
+            "type": "line",
+            "box": [
+              0.08,
+              0.59,
+              0.12,
+              0.004
+            ],
+            "strokePt": 1.0,
+            "color": "#D9B25A"
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.08,
+              0.74,
+              0.0,
+              0.2
+            ],
+            "optional": true,
+            "defaultStyle": "dark",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#141414"
+              ],
+              "light": [
+                "#FFFFFF"
+              ],
+              "plate": [
+                "#FFFFFF"
+              ]
+            },
+            "defaultOn": true,
+            "role": "hero: large QR on the gold panel",
+            "allowedStyles": [
+              "dark",
+              "box"
+            ],
+            "blockedStyles": [
+              "light"
+            ]
+          },
+          "qrLabel": {
+            "type": "text",
+            "box": [
+              0.44,
+              0.75,
+              0.48,
+              0.035
+            ],
+            "field": "qrLabel",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              12,
+              8,
+              14
+            ],
+            "color": "#141414",
+            "align": "left",
+            "tracking": 0.04,
+            "required": false
+          },
+          "contacts": {
+            "type": "stack",
+            "box": [
+              0.44,
+              0.8,
+              0.48,
+              0.15
+            ],
+            "rowMaxH": 0.036,
+            "maxRows": 5,
+            "icon": {
+              "side": "left",
+              "diameter": 0.62,
+              "strokePt": 1.1733333333333333,
+              "color": "#141414"
+            },
+            "text": {
+              "font": "Poppins-Regular",
+              "sizePt": [
+                11,
+                8,
+                12
+              ],
+              "color": "#141414",
+              "align": "left"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

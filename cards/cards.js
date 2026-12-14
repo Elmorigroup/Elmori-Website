@@ -4,13 +4,13 @@
     ["sample-new-elmori-card-02", "Navy Chevron Gold", "navy"],
     ["sample-new-elmori-card-03", "Navy Geometric Gold", "navy-geometric"],
     ["card-ref02-colour-wave", "Curved Colour Wave", "colour-wave"],
-    ["ref07-clear-frost-pvc", "Clear Frosted PVC"],
+    ["ref07-clear-frost-pvc", "Clear Frosted PVC", null, "minimal-dots"],
     ["ref03-minimal-dots", "White Minimal Dots", "minimal-dots"],
     ["ref09-neon-line", "Black Neon Glow", "neon-line"],
-    ["ref04a-gold-lines", "Gold Lines"],
-    ["ref04b-gold-frame", "Gold Frame"],
-    ["ref04c-qr-hero", "QR Hero"],
-    ["ref06-navy-split", "Navy Split"],
+    ["ref04a-gold-lines", "Gold Lines", "gold-lines"],
+    ["ref04b-gold-frame", "Gold Frame", "gold-frame"],
+    ["ref04c-qr-hero", "QR Hero", "qr-hero"],
+    ["ref06-navy-split", "Navy Split", "navy-split"],
     ["ref10-blue-wave", "Blue Wave", "blue-wave"],
   ];
   const family = {
@@ -20,15 +20,18 @@
     post: "Social post", story: "Social story",
   };
   function familyLinks(index, compact = false) {
-    const [, name, key] = designs[index];
-    if (key === undefined) return "";
+    const [, name, matching, related] = designs[index];
+    const key = matching ?? related;
+    const label = related
+      ? "Related family · " + designs.find(([, , id]) => id === related)[1]
+      : compact ? "Matching templates" : "Match " + name;
     const prefix = key ? key + "-" : "";
     const links = Object.entries(family).map(([key, label]) =>
       `<a href="?family=${prefix}${key}#business-cards">${label}</a>`);
     const menu = `<div class="bc-line">${links.join("")}</div>`;
     return compact
-      ? `<details><summary>Matching templates</summary>${menu}</details>`
-      : `<aside><strong>Match ${name}</strong>${menu}</aside>`;
+      ? `<details><summary>${label}</summary>${menu}</details>`
+      : `<aside><strong>${label}</strong>${menu}</aside>`;
   }
   const root = document.querySelector("#business-cards");
   const choices = ["horizontal", "vertical"];
@@ -605,6 +608,7 @@ ${familyLinks(design)}</div>
       email2: "EMAIL",
       website: "URL",
       address: "ADR",
+      returnAddr: "ADR",
       instagram: "NOTE",
       handle: "NOTE",
       fax: "TEL-AV",

@@ -1,0 +1,273 @@
+{
+  "id": "elmori-ref04c-qr-hero-env9x12",
+  "name": "QR Hero · Catalog envelope 9 x 12 in (A4)",
+  "family": "elmori-ref04c-qr-hero",
+  "linkedCard": "elmori-ref04c-qr-hero",
+  "note": "Front of envelope. Stamp area and postal barcode area are locked and must stay white; recipient block sits in the clear address area. Check Canada Post addressing guidelines and your envelope printer (many cannot print full bleed) before printing. Laid out landscape: the address runs parallel to the long side.",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 300 dpi"
+  },
+  "print": {
+    "trimIn": [
+      12.0,
+      9.0
+    ],
+    "dpi": 300,
+    "bleedIn": 0.125,
+    "safeIn": 0.25
+  },
+  "guides": {
+    "env9x12": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        3600.0,
+        2700.0
+      ],
+      "dpi": 300,
+      "bleed": [
+        -0.01042,
+        -0.01389,
+        1.02083,
+        1.02778
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.02083,
+        0.02778,
+        0.95833,
+        0.94444
+      ],
+      "safeMarginPx": {
+        "l": 75.0,
+        "t": 75.0,
+        "r": 75.0,
+        "b": 75.0
+      },
+      "bleedIn": 0.125,
+      "trimIn": [
+        12.0,
+        9.0
+      ],
+      "safeMarginIn": {
+        "l": 0.25,
+        "t": 0.25,
+        "r": 0.25,
+        "b": 0.25
+      }
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.005,
+        "max": 0.01,
+        "step": 0.005,
+        "meaning": "slide the gold panel edge; positive = away from the black-side text"
+      },
+      "rotate": {
+        "min": 0,
+        "max": 0,
+        "step": 0,
+        "meaning": "not used (panel edges stay straight; QR sits on the panel)"
+      }
+    },
+    "default": {
+      "front": {
+        "field": "paper",
+        "panels": [
+          [
+            "left",
+            0.27
+          ]
+        ]
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "env9x12": {
+      "trimPx": [
+        3600.0,
+        2700.0
+      ],
+      "front": {
+        "base": "base/env9x12-front.png",
+        "baseSvg": "base/env9x12-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.04,
+              0.08,
+              0.13,
+              0.16
+            ],
+            "fit": "contain",
+            "sampleColor": "#141414"
+          },
+          "returnAddr": {
+            "type": "paragraph",
+            "box": [
+              0.04,
+              0.27,
+              0.18,
+              0.16
+            ],
+            "align": "left",
+            "lineHeight": 1.35,
+            "field": "returnAddr",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              14,
+              10,
+              16
+            ],
+            "color": "#141414"
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.04,
+              0.5,
+              0.0,
+              0.22
+            ],
+            "optional": true,
+            "defaultStyle": "dark",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#141414"
+              ],
+              "light": [
+                "#FFFFFF"
+              ],
+              "plate": [
+                "#FFFFFF"
+              ]
+            },
+            "defaultOn": true,
+            "role": "hero: large QR on the gold panel",
+            "allowedStyles": [
+              "dark",
+              "box"
+            ],
+            "blockedStyles": [
+              "light"
+            ]
+          },
+          "qrLabel": {
+            "type": "text",
+            "box": [
+              0.04,
+              0.74,
+              0.18,
+              0.04
+            ],
+            "field": "qrLabel",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              11,
+              8,
+              13
+            ],
+            "color": "#141414",
+            "align": "left",
+            "tracking": 0.04,
+            "required": false
+          },
+          "recipient": {
+            "type": "paragraph",
+            "box": [
+              0.42,
+              0.4,
+              0.38,
+              0.24
+            ],
+            "align": "left",
+            "lineHeight": 1.35,
+            "field": "recipient",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              18,
+              13,
+              20
+            ],
+            "color": "#141414"
+          },
+          "postage": {
+            "type": "reserved",
+            "box": [
+              0.78,
+              0.05,
+              0.19,
+              0.22
+            ],
+            "locked": true,
+            "mustBePlain": true,
+            "why": "stamp / postage indicia area"
+          },
+          "barcode": {
+            "type": "reserved",
+            "box": [
+              0.45,
+              0.84,
+              0.52,
+              0.12
+            ],
+            "locked": true,
+            "mustBePlain": true,
+            "why": "postal barcode clear zone"
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

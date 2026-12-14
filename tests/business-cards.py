@@ -18,15 +18,21 @@ with sync_playwright() as playwright:
     def styles():
         return page.eval_on_selector_all("#style option", "os=>os.map(o=>!o.disabled)")
 
-    for design, prefix in [
-        (2, "navy-geometric"), (3, "colour-wave"), (5, "minimal-dots"),
-        (6, "neon-line"), (11, "blue-wave"),
-    ]:
+    for design, prefix in enumerate([
+        "", "navy-", "navy-geometric-", "colour-wave-", "minimal-dots-",
+        "minimal-dots-", "neon-line-", "gold-lines-", "gold-frame-",
+        "qr-hero-", "navy-split-", "blue-wave-",
+    ]):
         menu = tiles.nth(design).locator("details")
+        if design == 4:
+            assert menu.locator("summary").inner_text() == "Related family · White Minimal Dots"
         menu.locator("summary").click()
         links = menu.locator("a")
         assert links.count() == 8
-        assert all(f"?family={prefix}-" in url for url in links.evaluate_all("ls=>ls.map(a=>a.href)"))
+        products = ("flyer", "folder", "rollup", "letterhead", "env10", "env9x12", "post", "story")
+        assert links.evaluate_all("ls=>ls.map(a=>a.getAttribute('href'))") == [
+            f"?family={prefix}{product}#business-cards" for product in products
+        ]
         for width in (1440, 320):
             page.set_viewport_size(dict(width=width, height=850))
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
