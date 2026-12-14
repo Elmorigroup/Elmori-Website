@@ -128,7 +128,7 @@
       tagline: "Design & Print",
       name: "Alex Morgan",
       title: "Creative Director",
-      phone: "416 555 0123",
+      phone: "",
       email: "alex@example.ca",
       website: "example.ca",
     };
@@ -140,6 +140,7 @@
 <canvas aria-label="Business card preview" width="${W + 2 * B}" height="${H + 2 * B}" class="${layout === "vertical" ? "portrait" : ""}"></canvas>
 <label><input type="checkbox" id="guides" checked> Print guides</label>
 <small>Pink bleed · Blue trim · Green safe area (5.08 mm)</small>
+<p>Sample text — replace it with your own details.</p>
 <p>Drag text, contact details or the QR code to position them.</p>
 <div role="status"></div>
 <aside><strong>Match this design · Coming soon</strong><div class="bc-line">${Object.entries(
@@ -194,6 +195,7 @@
       label.textContent = labels[k];
       const input = document.createElement("input");
       input.value = values[k];
+      if (k === "phone") input.placeholder = "Your phone number";
       input.maxLength = 150;
       input.oninput = () => {
         values[k] = input.value;

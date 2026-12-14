@@ -36,6 +36,8 @@ with sync_playwright() as playwright:
         page.click("#front")
         assert not status.inner_text(), status.inner_text()
         page.click("#back")
+        assert page.get_by_label("Phone", exact=True).input_value() == ""
+        assert page.get_by_text("Sample text", exact=False).first.is_visible()
         if i < 5:
             page.click("#allCards")
         print("Layout", i+1, "passed")
