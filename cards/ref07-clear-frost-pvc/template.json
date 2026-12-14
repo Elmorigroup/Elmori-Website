@@ -1,0 +1,690 @@
+{
+  "id": "elmori-ref07-clear-frost-pvc",
+  "name": "Clear Frost PVC",
+  "reference": "ref-07",
+  "version": "0.2-review",
+  "status": "awaiting-arash-approval",
+  "structureOnly": "redrawn from the reference structure; no sample text or logo copied; base art has no text/logo",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of the TRIM box, origin top-left",
+    "sizePt": "[default,min,max] points at print size",
+    "qrBox": "w=0: square, side = h * trim height",
+    "tracking": "em"
+  },
+  "print": {
+    "trimIn": [
+      3.5,
+      2.0
+    ],
+    "bleedIn": 0.125,
+    "safeIn": 0.2,
+    "safeNote": "0.2 in = 5.08 mm >= 0.5 cm rule",
+    "dpi": 300
+  },
+  "guides": {
+    "horizontal": {
+      "units": "fractions of trim box; trim = [0,0,1,1]",
+      "trimIn": [
+        3.5,
+        2.0
+      ],
+      "bleedIn": 0.125,
+      "safeIn": 0.2,
+      "bleed": [
+        -0.03571,
+        -0.0625,
+        1.07143,
+        1.125
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.05714,
+        0.1,
+        0.88571,
+        0.8
+      ],
+      "pxAt300dpi": {
+        "canvasWithBleed": [
+          1125.0,
+          675.0
+        ],
+        "trim": [
+          1050,
+          600
+        ],
+        "safeInset": 60.0
+      }
+    },
+    "vertical": {
+      "units": "fractions of trim box; trim = [0,0,1,1]",
+      "trimIn": [
+        2.0,
+        3.5
+      ],
+      "bleedIn": 0.125,
+      "safeIn": 0.2,
+      "bleed": [
+        -0.0625,
+        -0.03571,
+        1.125,
+        1.07143
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.1,
+        0.05714,
+        0.8,
+        0.88571
+      ],
+      "pxAt300dpi": {
+        "canvasWithBleed": [
+          675.0,
+          1125.0
+        ],
+        "trim": [
+          600,
+          1050
+        ],
+        "safeInset": 60.0
+      }
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "default": {
+      "front-horizontal": {
+        "move": 0.0,
+        "rotate": 0.0
+      },
+      "back-horizontal": {
+        "move": 0.0,
+        "rotate": 0.0
+      },
+      "front-vertical": {
+        "move": 0.0,
+        "rotate": 0.0
+      },
+      "back-vertical": {
+        "move": 0.0,
+        "rotate": 0.0
+      }
+    },
+    "range": {
+      "move": {
+        "min": -0.02,
+        "max": 0.04,
+        "step": 0.01,
+        "meaning": "slide the frosted panel edge; positive = panel grows (edge moves away from the text)"
+      },
+      "rotate": {
+        "min": -2,
+        "max": 2,
+        "step": 0.5,
+        "unit": "deg",
+        "meaning": "tilt the panel edge"
+      }
+    }
+  },
+  "palette": {
+    "defaultBackground": "white",
+    "defaultMetal": "white"
+  },
+  "fields": {
+    "company": {
+      "required": true
+    },
+    "tagline": {
+      "required": false
+    },
+    "name": {
+      "required": true
+    },
+    "title": {
+      "required": false
+    },
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "horizontal": {
+      "trimPx": [
+        1050,
+        600
+      ],
+      "front": {
+        "base": "front-horizontal.png",
+        "zones": {
+          "monogram": {
+            "type": "text",
+            "box": [
+              0.06,
+              0.1,
+              0.4,
+              0.4
+            ],
+            "field": "monogram",
+            "font": "Anton",
+            "sizePt": [
+              80,
+              40,
+              96
+            ],
+            "color": "#FFFFFF",
+            "align": "left",
+            "case": "upper",
+            "ink": "white",
+            "decorative": true,
+            "derive": "first letter of company (editable)",
+            "note": "white ink on clear PVC; readable only over darker surfaces, so it is decoration, not information"
+          },
+          "logo": {
+            "type": "image",
+            "box": [
+              0.06,
+              0.63,
+              0.15,
+              0.27
+            ],
+            "fit": "contain",
+            "sampleColor": "#111111",
+            "ink": "cmyk-black"
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.25,
+              0.64,
+              0.69,
+              0.15
+            ],
+            "ink": "cmyk-black",
+            "field": "company",
+            "font": "Anton",
+            "sizePt": [
+              22,
+              12,
+              26
+            ],
+            "color": "#111111",
+            "align": "left",
+            "tracking": 0.03,
+            "case": "upper"
+          },
+          "tagline": {
+            "type": "text",
+            "box": [
+              0.25,
+              0.8,
+              0.69,
+              0.07
+            ],
+            "ink": "cmyk-black",
+            "field": "tagline",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              7.5,
+              6,
+              9
+            ],
+            "color": "#111111",
+            "align": "left",
+            "tracking": 0.16,
+            "case": "upper",
+            "required": false
+          }
+        }
+      },
+      "back": {
+        "base": "back-horizontal.png",
+        "zones": {
+          "monogram": {
+            "type": "text",
+            "box": [
+              0.06,
+              0.12,
+              0.25,
+              0.76
+            ],
+            "field": "monogram",
+            "font": "Anton",
+            "sizePt": [
+              130,
+              60,
+              150
+            ],
+            "color": "#FFFFFF",
+            "align": "left",
+            "case": "upper",
+            "ink": "white",
+            "decorative": true,
+            "derive": "first letter of company (editable)",
+            "note": "white ink on clear PVC; readable only over darker surfaces, so it is decoration, not information"
+          },
+          "name": {
+            "type": "text",
+            "box": [
+              0.4,
+              0.1,
+              0.54,
+              0.14
+            ],
+            "ink": "cmyk-black",
+            "field": "name",
+            "font": "Anton",
+            "sizePt": [
+              18,
+              10,
+              22
+            ],
+            "color": "#111111",
+            "align": "left",
+            "tracking": 0.03,
+            "case": "upper"
+          },
+          "title": {
+            "type": "text",
+            "box": [
+              0.4,
+              0.25,
+              0.54,
+              0.06
+            ],
+            "ink": "cmyk-black",
+            "field": "title",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              8,
+              6,
+              9
+            ],
+            "color": "#111111",
+            "align": "left",
+            "tracking": 0.06,
+            "case": "upper",
+            "required": false
+          },
+          "divider": {
+            "type": "line",
+            "box": [
+              0.4,
+              0.33,
+              0.14,
+              0.01
+            ],
+            "strokePt": 1.0,
+            "color": "#111111"
+          },
+          "contacts": {
+            "type": "stack",
+            "box": [
+              0.4,
+              0.38,
+              0.35,
+              0.52
+            ],
+            "rowMaxH": 0.104,
+            "maxRows": 5,
+            "ink": "cmyk-black",
+            "icon": {
+              "side": "left",
+              "diameter": 0.62,
+              "strokePt": 0.8,
+              "color": "#111111"
+            },
+            "text": {
+              "font": "Poppins-Regular",
+              "sizePt": [
+                7.5,
+                6,
+                8.5
+              ],
+              "color": "#111111",
+              "align": "left"
+            }
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.7714,
+              0.56,
+              0.0,
+              0.3
+            ],
+            "optional": true,
+            "defaultStyle": "box",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#111111"
+              ],
+              "light": [
+                "#FFFFFF"
+              ],
+              "plate": [
+                "#FFFFFF"
+              ]
+            },
+            "allowedStyles": [
+              "box"
+            ],
+            "blockedStyles": [
+              "dark",
+              "light"
+            ]
+          }
+        }
+      }
+    },
+    "vertical": {
+      "trimPx": [
+        600,
+        1050
+      ],
+      "front": {
+        "base": "front-vertical.png",
+        "zones": {
+          "monogram": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.07,
+              0.8,
+              0.46
+            ],
+            "field": "monogram",
+            "font": "Anton",
+            "sizePt": [
+              150,
+              70,
+              170
+            ],
+            "color": "#FFFFFF",
+            "align": "left",
+            "case": "upper",
+            "ink": "white",
+            "decorative": true,
+            "derive": "first letter of company (editable)",
+            "note": "white ink on clear PVC; readable only over darker surfaces, so it is decoration, not information"
+          },
+          "logo": {
+            "type": "image",
+            "box": [
+              0.36,
+              0.62,
+              0.28,
+              0.13
+            ],
+            "fit": "contain",
+            "sampleColor": "#111111",
+            "ink": "cmyk-black"
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.765,
+              0.8,
+              0.07
+            ],
+            "ink": "cmyk-black",
+            "field": "company",
+            "font": "Anton",
+            "sizePt": [
+              18,
+              10,
+              22
+            ],
+            "color": "#111111",
+            "align": "center",
+            "tracking": 0.03,
+            "case": "upper"
+          },
+          "tagline": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.845,
+              0.8,
+              0.035
+            ],
+            "ink": "cmyk-black",
+            "field": "tagline",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              7,
+              5.5,
+              8.5
+            ],
+            "color": "#111111",
+            "align": "center",
+            "tracking": 0.16,
+            "case": "upper",
+            "required": false
+          }
+        }
+      },
+      "back": {
+        "base": "back-vertical.png",
+        "zones": {
+          "monogram": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.06,
+              0.8,
+              0.2
+            ],
+            "field": "monogram",
+            "font": "Anton",
+            "sizePt": [
+              70,
+              36,
+              84
+            ],
+            "color": "#FFFFFF",
+            "align": "left",
+            "case": "upper",
+            "ink": "white",
+            "decorative": true,
+            "derive": "first letter of company (editable)",
+            "note": "white ink on clear PVC; readable only over darker surfaces, so it is decoration, not information"
+          },
+          "name": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.335,
+              0.8,
+              0.07
+            ],
+            "ink": "cmyk-black",
+            "field": "name",
+            "font": "Anton",
+            "sizePt": [
+              17,
+              9,
+              21
+            ],
+            "color": "#111111",
+            "align": "left",
+            "tracking": 0.03,
+            "case": "upper"
+          },
+          "title": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.41,
+              0.8,
+              0.035
+            ],
+            "ink": "cmyk-black",
+            "field": "title",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              8,
+              6,
+              9
+            ],
+            "color": "#111111",
+            "align": "left",
+            "tracking": 0.06,
+            "case": "upper",
+            "required": false
+          },
+          "divider": {
+            "type": "line",
+            "box": [
+              0.1,
+              0.46,
+              0.22,
+              0.006
+            ],
+            "strokePt": 1.0,
+            "color": "#111111"
+          },
+          "contacts": {
+            "type": "stack",
+            "box": [
+              0.1,
+              0.485,
+              0.8,
+              0.25
+            ],
+            "rowMaxH": 0.05,
+            "maxRows": 5,
+            "ink": "cmyk-black",
+            "icon": {
+              "side": "left",
+              "diameter": 0.62,
+              "strokePt": 0.8,
+              "color": "#111111"
+            },
+            "text": {
+              "font": "Poppins-Regular",
+              "sizePt": [
+                7.5,
+                6,
+                8.5
+              ],
+              "color": "#111111",
+              "align": "left"
+            }
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.351,
+              0.755,
+              0.0,
+              0.17
+            ],
+            "optional": true,
+            "defaultStyle": "box",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#111111"
+              ],
+              "light": [
+                "#FFFFFF"
+              ],
+              "plate": [
+                "#FFFFFF"
+              ]
+            },
+            "allowedStyles": [
+              "box"
+            ],
+            "blockedStyles": [
+              "dark",
+              "light"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "every text, logo, icon and QR stays >= 0.2 in inside trim; background and graphic run to the bleed edge",
+    "dragClamp": "dragging is clamped to the safe box; editor-core.js clampToSafe()",
+    "noOverlap": "an element may not be dropped onto another element; editor-core.js moveElement() rejects overlapping positions",
+    "overflow": "text shrinks to min size; if still too long the field is flagged and export is blocked; text is clipped to its zone",
+    "contacts": "rows stack top-down; max 5 rows; one shared font size; phone2/email2/instagram/fax addable; any row removable and reorderable",
+    "qr": "White plate only with a four-module quiet zone on transparent PVC."
+  },
+  "familyLinks": {
+    "family": "Clear Frost PVC",
+    "cardTemplateId": "elmori-ref07-clear-frost-pvc",
+    "brandSet": {
+      "flyer": {
+        "templateId": "elmori-ref07-clear-frost-pvc-flyer",
+        "status": "planned",
+        "structure": "not recommended on PVC; paper version: white field with a large outline monogram and a frosted-grey panel"
+      },
+      "folder": {
+        "templateId": "elmori-ref07-clear-frost-pvc-folder",
+        "status": "planned",
+        "structure": "clear PVC folder/sleeve with frosted panel and monogram"
+      },
+      "rollup": {
+        "templateId": "elmori-ref07-clear-frost-pvc-rollup",
+        "status": "planned",
+        "structure": "paper version: oversized monogram + light grey panel"
+      },
+      "stationery": {
+        "templateId": "elmori-ref07-clear-frost-pvc-stationery",
+        "status": "planned",
+        "structure": "letterhead with large light-grey monogram watermark"
+      },
+      "social": {
+        "templateId": "elmori-ref07-clear-frost-pvc-social",
+        "status": "planned",
+        "structure": "frosted-glass panel over a photo, oversized monogram"
+      }
+    },
+    "rule": "same base motif, palette and font pairing; shown beside the chosen card as 'matching set'"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "elmori-ref05-navy-chevron-post",
+  "name": "Navy Chevron · Social post 1080 x 1080 px",
+  "family": "elmori-ref05-navy-chevron",
+  "linkedCard": "elmori-ref05-navy-chevron",
+  "note": "",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 72 dpi (1 pt = 1 px for social)"
+  },
+  "print": {
+    "trimPx": [
+      1080,
+      1080
+    ],
+    "dpi": 72,
+    "bleedIn": 0.0,
+    "safePx": {
+      "l": 60,
+      "t": 60,
+      "r": 60,
+      "b": 60
+    }
+  },
+  "guides": {
+    "post": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        1080,
+        1080
+      ],
+      "dpi": 72,
+      "bleed": [
+        -0.0,
+        -0.0,
+        1.0,
+        1.0
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.05556,
+        0.05556,
+        0.88889,
+        0.88889
+      ],
+      "safeMarginPx": {
+        "l": 60,
+        "t": 60,
+        "r": 60,
+        "b": 60
+      },
+      "bleedIn": 0.0
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.01,
+        "max": 0.03,
+        "step": 0.005,
+        "meaning": "slide the chevron; negative would cover the logo"
+      },
+      "rotate": {
+        "min": -2,
+        "max": 2,
+        "step": 0.5,
+        "unit": "deg"
+      }
+    },
+    "default": {
+      "front": {
+        "apex": [
+          0.5,
+          0.42
+        ],
+        "arms": [
+          [
+            -1,
+            -0.9
+          ],
+          [
+            1,
+            -0.9
+          ]
+        ],
+        "stripes": "BOLD",
+        "panel": true,
+        "move": 0.0
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "post": {
+      "trimPx": [
+        1080,
+        1080
+      ],
+      "front": {
+        "base": "base/post-front.png",
+        "baseSvg": "base/post-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.44,
+              0.065,
+              0.12,
+              0.1
+            ],
+            "fit": "contain",
+            "sampleColor": "#E2C27A"
+          },
+          "headline": {
+            "type": "text",
+            "box": [
+              0.07,
+              0.55,
+              0.86,
+              0.11
+            ],
+            "field": "headline",
+            "font": "Anton",
+            "sizePt": [
+              80,
+              44,
+              96
+            ],
+            "color": "#EEF2F8",
+            "align": "center",
+            "case": "upper"
+          },
+          "subhead": {
+            "type": "text",
+            "box": [
+              0.07,
+              0.67,
+              0.86,
+              0.05
+            ],
+            "field": "subhead",
+            "font": "Poppins-Light",
+            "sizePt": [
+              30,
+              20,
+              36
+            ],
+            "color": "#B9C6DC",
+            "align": "center"
+          },
+          "message": {
+            "type": "text",
+            "box": [
+              0.07,
+              0.74,
+              0.86,
+              0.05
+            ],
+            "field": "message",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              30,
+              20,
+              36
+            ],
+            "color": "#E2C27A",
+            "align": "center"
+          },
+          "handle": {
+            "type": "text",
+            "box": [
+              0.07,
+              0.87,
+              0.86,
+              0.04
+            ],
+            "field": "handle",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              24,
+              16,
+              28
+            ],
+            "color": "#EEF2F8",
+            "align": "center"
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

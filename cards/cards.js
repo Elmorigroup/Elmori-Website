@@ -4,14 +4,23 @@
     ["sample-new-elmori-card-02", "Navy Chevron Gold"],
     ["sample-new-elmori-card-03", "Navy Geometric Gold"],
     ["card-ref02-colour-wave", "Curved Colour Wave"],
+    ["ref07-clear-frost-pvc", "Clear Frosted PVC"],
+    ["ref03-minimal-dots", "White Minimal Dots"],
+    ["ref09-neon-line", "Black Neon Glow"],
   ];
   const family = {
     flyer: "Flyer", folder: "Folder", rollup: "Roll-up",
-    letterhead: "Letterhead", envelope: "Envelope",
+    letterhead: "Letterhead", env10: "Envelope #10 · Office",
+    env9x12: "Envelope 9 × 12 · A4 / Catalog",
     post: "Social post", story: "Social story",
   };
-  const familyLinks = `<aside><strong>Match Black & Gold Diagonal</strong><div class="bc-line">${Object.entries(family)
-    .map(([key,label]) => `<a href="?family=${key}#business-cards">${label}</a>`).join("")}</div></aside>`;
+  function familyLinks(index) {
+    if (index !== 0 && index !== 1) return "";
+    const prefix = index === 1 ? "navy-" : "";
+    const links = Object.entries(family).map(([key, label]) =>
+      `<a href="?family=${prefix}${key}#business-cards">${label}</a>`);
+    return `<aside><strong>Match ${designs[index][1]}</strong><div class="bc-line">${links.join("")}</div></aside>`;
+  }
   const root = document.querySelector("#business-cards");
   const choices = ["horizontal", "vertical"];
   window.cardTiles = () =>
@@ -56,11 +65,13 @@
     const link = e.target.closest("[data-design]");
     if (!link) return;
     const [folder, name] = designs[link.dataset.design];
-    openTemplate(folder, name, link.dataset.layout);
+    openTemplate(folder, name, link.dataset.layout, Number(link.dataset.design));
   });
-  const product = new URLSearchParams(location.search).get("family");
+  const route = new URLSearchParams(location.search).get("family") || "";
+  const navy = route.startsWith("navy-");
+  const product = route === "envelope" ? "env10" : route.replace(/^navy-/, "");
   if (Object.hasOwn(family, product))
-    openTemplate("family/" + product, family[product], product);
+    openTemplate((navy ? "family/navy/" : "family/") + product, family[product], product, navy ? 1 : 0);
 
   async function loadImage(src) {
     const img = new Image();
@@ -68,7 +79,7 @@
     await img.decode();
     return img;
   }
-  async function openTemplate(folder, name, layout) {
+  async function openTemplate(folder, name, layout, design) {
     const base = "cards/" + folder + "/";
     root.textContent = "Loading " + name + "…";
     root.scrollIntoView();
@@ -96,7 +107,7 @@
       const images = await Promise.all(faces.map(side => loadImage(base + (wave
         ? side + "-" + layout + ".svg"
         : tpl.linkedCard ? tpl.layouts[layout][side].base : side + "-" + layout + ".png"))));
-      editor(tpl, name, layout, images, palette, sources);
+      editor(tpl, name, layout, images, palette, sources, design);
     } catch (err) {
       console.error(err);
       libraries = null;
@@ -113,6 +124,7 @@
     camera: "M-6 -5 H6 V5 H-6 Z M-3 0 A3 3 0 1 0 3 0 A3 3 0 1 0 -3 0",
   };
   const labels = {
+    monogram: "Monogram", message: "Message",
     headline: "Headline", subhead: "Subheading", offer: "Call to action",
     body: "Body", services: "Services", letter: "Letter", footer: "Footer",
     handle: "Social handle", cta: "Call to action",
@@ -130,7 +142,7 @@
     instagram: "Instagram",
     fax: "Fax",
   };
-  function editor(tpl, name, layout, images, palette, sources) {
+  function editor(tpl, name, layout, images, palette, sources, design) {
     const core = ElmoriEditorCore,
       L = tpl.layouts[layout],
       [W, H] = L.trimPx,
@@ -140,6 +152,7 @@
     const safe = margins ? [margins.l, margins.t, W-margins.l-margins.r, H-margins.t-margins.b] : [S,S,W-2*S,H-2*S];
     const faces = core.sidesOf(tpl, layout);
     const zones = Object.assign({}, ...faces.map(side => L[side].zones));
+    const pvc = tpl.reference === "ref-07";
     const details = Object.keys(zones).filter(k => ["paragraph","text"].includes(zones[k].type));
     const dimensions = tpl.print.trimIn ? tpl.print.trimIn.join(" × ") + " in" : W + " × " + H + " px";
     const boxes = faces.map((side) =>
@@ -169,18 +182,20 @@
       for (const k of details) values[k] = "Sample " + labels[k].toLowerCase();
       if (zones.contacts) Object.assign(values, {phone:"",email:"sample@example.com",website:"example.com"});
     }
+    if (pvc) values.monogram = "";
     const contacts = tpl.fields.contacts,
       keys = [...contacts.order, ...contacts.addable];
     root.innerHTML = `<button id="allCards">← All business cards</button><h1>${name}</h1>
 <div class="bc-work"><div class="bc-proof">
 <div class="bc-line"><button id="front">Front</button><button id="back">Back</button><span>${dimensions}</span></div>
+${pvc ? '<label>Preview surface<select id="surface"><option value="split">Dark and light</option><option value="dark">Dark</option><option value="light">Light</option></select></label>' : ""}
 <canvas aria-label="Template preview" width="${Math.round(W + 2 * B)}" height="${Math.round(H + 2 * B)}" class="${H > W ? "portrait" : ""}"></canvas>
 <label><input type="checkbox" id="guides" checked> Print guides</label>
 <small>${B ? "Pink bleed · " : ""}Blue trim · Green safe area${tpl.linkedCard ? "" : " (5.08 mm)"}</small>
 <p>Sample text — replace it with your own details.</p>
 <p>Drag elements within the green safe area to position them.</p>
 <div role="status"></div>
-${tpl.linkedCard || name === designs[0][1] ? familyLinks : ""}</div>
+${familyLinks(design)}</div>
 <div class="bc-form"><strong>Your details</strong><div id="details"></div><label>Front logo (optional)<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="clearLogo">Remove logo</button><div id="rows"></div>
 <select aria-label="Add contact" id="add"></select>
 <div class="bc-line"><label>Font<select id="family"><option value="">Template</option><option>Arial</option><option>Georgia</option><option>Courier New</option><option>Verdana</option></select></label>
@@ -190,14 +205,19 @@ ${tpl.linkedCard || name === designs[0][1] ? familyLinks : ""}</div>
 <button id="resetColours">Restore artwork colours</button>
 <label><input type="checkbox" id="useQR"> Include QR code</label>
 <select aria-label="QR style" id="style" disabled><option>Dark · no box</option><option>White · no box</option><option>White box with margin</option></select>
-<small>Unavailable styles failed the contrast or scan check.</small></div></div>`;
+<small>Styles depend on the design, contrast and scan check.</small></div></div>`;
     const q = (s) => root.querySelector(s),
       cv = q("canvas"),
       ctx = cv.getContext("2d", { willReadFrequently: true });
+    if (pvc) {
+      const surface = q("#surface");
+      surface.onchange = () => cv.dataset.surface = surface.value;
+      surface.onchange();
+    }
     q("#back").hidden = !L.back;
     q("#rows").hidden = q("#add").hidden = !zones.contacts;
     q("#style").nextElementSibling.hidden = q("#style").hidden = q("#useQR").parentElement.hidden = !zones.qr;
-    if (tpl.linkedCard) {
+    if (tpl.linkedCard || pvc) {
       q("#paper").parentElement.hidden = true;
     }
     let face = faces.length - 1,
@@ -232,7 +252,8 @@ ${tpl.linkedCard || name === designs[0][1] ? familyLinks : ""}</div>
       const side = faces.findIndex(s => L[s].zones[k] || (keys.includes(k) && L[s].zones.contacts));
       input.value = values[k];
       if (k === "phone") input.placeholder = "Your phone number";
-      input.maxLength = 150;
+      if (k === "monogram") input.placeholder = "Company initial";
+      input.maxLength = k === "monogram" ? 1 : 150;
       input.oninput = () => {
         values[k] = input.value;
         show(side);
@@ -345,6 +366,7 @@ ${tpl.linkedCard || name === designs[0][1] ? familyLinks : ""}</div>
     }
     const color = z => z.linkTo === "wave" && waveColor ? waveColor : z.color;
     function draw() {
+      if (pvc) ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.drawImage(images[face], 0, 0, cv.width, cv.height);
       if (paper) {
         // Keep warm metallic highlights and modulate the chosen colour by the original shading.
@@ -482,7 +504,9 @@ ${tpl.linkedCard || name === designs[0][1] ? familyLinks : ""}</div>
           ctx.fillRect(...b);
         } else if (k === "qr") {
           if (q("#useQR").checked)
-            paintQR(ctx, b, B, values, q("#style"), notes);
+            paintQR(ctx, b, B, values, q("#style"), notes, paper && design < 4 ? null : z.allowedStyles);
+        } else if (k === "monogram") {
+          text(k, z, b, values.monogram || values.company.trim().charAt(0));
         } else text(k, z, b);
       }
       q("#style").disabled = !boxes[face].qr || !q("#useQR").checked;
@@ -538,7 +562,7 @@ ${tpl.linkedCard || name === designs[0][1] ? familyLinks : ""}</div>
     show(tpl.linkedCard ? 0 : faces.length - 1);
   }
   // Validate each candidate on the actual artwork, including the quiet zone.
-  function paintQR(ctx, [x, y, w], bleed, values, select, notes) {
+  function paintQR(ctx, [x, y, w], bleed, values, select, notes, allowed) {
     const { qr, scan } = cardQR;
     const fields = {
       name: "N",
@@ -599,6 +623,7 @@ ${tpl.linkedCard || name === designs[0][1] ? familyLinks : ""}</div>
       max = Math.max(max, l);
     }
     const versions = options.map((opt, index) => {
+      if (allowed && !allowed.includes(["dark", "light", "box"][index])) return;
       if ((index === 0 && min < 0.15) || (index === 1 && max > 0.2125)) return;
       ctx.putImageData(art, X, Y);
       ctx.save();

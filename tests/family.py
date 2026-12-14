@@ -10,20 +10,27 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda response: errors.append(response.url)
             if "/cards/" in response.url and response.status >= 400 else None)
-    page.goto("http://127.0.0.1:8030/index.html#business-cards")
-    page.locator(".bc-tile [data-design='0']").first.click()
-    links = page.locator("#business-cards aside a")
-    links.first.wait_for()
-    assert links.count() == 7
-    urls = links.evaluate_all("links=>links.map(a=>a.href)")
+    urls = []
+    for design in (0,1):
+        if design == 0:
+            page.goto("http://127.0.0.1:8030/index.html#business-cards")
+        else:
+            page.click("#allCards")
+        page.locator(f"#business-cards .bc-tile [data-design='{design}']").first.click()
+        links = page.locator("#business-cards aside a")
+        links.first.wait_for()
+        assert links.count() == 8
+        urls += links.evaluate_all("links=>links.map(a=>a.href)")
     sizes = {
         "flyer": [1725,2625], "folder": [2775,3675], "rollup": [3325,8025],
-        "letterhead": [2625,3375], "envelope": [2925,1313],
+        "letterhead": [2625,3375], "env10": [2925,1313], "env9x12": [3675,2775],
         "post": [1080,1080], "story": [1080,1920],
     }
-    assert len(set(urls)) == len(sizes)
+    assert len(set(urls)) == 2 * len(sizes)
     for url in urls:
         key = url.split("family=")[1].split("#")[0]
+        navy = key.startswith("navy-")
+        key = key.removeprefix("navy-")
         page.goto(url,wait_until="domcontentloaded")
         preview = page.locator("#business-cards canvas")
         preview.wait_for()
@@ -32,7 +39,8 @@ with sync_playwright() as pw:
         assert not status.inner_text(), (url,status.inner_text())
         assert preview.evaluate("c => [c.width,c.height]") == sizes[key]
         if key == "flyer":
-            assert page.get_by_label("Call to action", exact=True).input_value() == "Sample call to action"
+            label = "Message" if navy else "Call to action"
+            assert page.get_by_label(label, exact=True).input_value() == "Sample " + label.lower()
             body = page.get_by_label("Body", exact=True)
             body.fill("W"*150)
             assert "too long" in status.inner_text()

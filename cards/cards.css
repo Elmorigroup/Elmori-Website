@@ -177,3 +177,14 @@ main:has(#business-cards:target) > section {
 @media (min-width: 1000px) {
   .bc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* The surface sits behind the transparent PVC and stays out of the print artwork. */
+.bc-proof canvas[data-surface="split"] {
+  background: linear-gradient(90deg, #222 50%, #e4e5e7 50%);
+}
+.bc-proof canvas[data-surface="dark"] {
+  background: #222;
+}
+.bc-proof canvas[data-surface="light"] {
+  background: #e4e5e7;
+}

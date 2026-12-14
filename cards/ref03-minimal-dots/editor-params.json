@@ -1,0 +1,274 @@
+{
+  "templateId": "elmori-ref03-minimal-dots",
+  "openOn": "click on the template thumbnail in the Business Card page opens this editor",
+  "layout": {
+    "orientation": {
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    "sides": [
+      "front",
+      "back"
+    ],
+    "previewZoom": {
+      "min": 0.5,
+      "max": 3.0,
+      "step": 0.25,
+      "default": 1.0,
+      "note": "zoom changes the preview only; zones are fractions of the trim box"
+    },
+    "guides": {
+      "show": [
+        "bleed",
+        "trim",
+        "safe"
+      ],
+      "source": "template.json guides",
+      "safeIn": 0.2,
+      "bleedIn": 0.125
+    }
+  },
+  "background": {
+    "accent": {
+      "label": "Dot / accent colour",
+      "presets": {
+        "teal": "#0E6F78",
+        "navy": "#1C3D6E",
+        "ruby": "#A3243B",
+        "bronze": "#7E5E22",
+        "emerald": "#1D6B45",
+        "charcoal": "#2F3237",
+        "violet": "#5B3E96"
+      },
+      "default": "teal",
+      "custom": true,
+      "rule": "custom pick blocked if < 4.5:1 on the paper (it is used for the name and icons)",
+      "linkedElements": [
+        "name",
+        "tagline",
+        "divider",
+        "icons"
+      ]
+    },
+    "paper": {
+      "label": "Paper",
+      "presets": {
+        "white": "#FFFFFF",
+        "cream": "#FBF7EF"
+      },
+      "default": "white"
+    },
+    "implementation": "base SVG: #graphic fill + paper fill rewritten; dots are vector circles"
+  },
+  "typography": {
+    "toolbar": "floating toolbar separate from the card; acts on the selected text zone",
+    "fontFamilies": [
+      {
+        "id": "Anton",
+        "role": "display caps",
+        "tested": true
+      },
+      {
+        "id": "Poppins",
+        "weights": [
+          300,
+          400,
+          500,
+          700
+        ],
+        "role": "body",
+        "tested": true
+      },
+      {
+        "id": "Great Vibes",
+        "role": "script name",
+        "tested": true
+      },
+      {
+        "id": "Pinyon Script",
+        "role": "script name",
+        "tested": true
+      },
+      {
+        "id": "Montserrat",
+        "role": "body/display",
+        "tested": false
+      },
+      {
+        "id": "Playfair Display",
+        "role": "luxury serif",
+        "tested": false
+      },
+      {
+        "id": "Cinzel",
+        "role": "luxury caps",
+        "tested": false
+      },
+      {
+        "id": "Vazirmatn",
+        "role": "Persian",
+        "tested": false,
+        "note": "needs RTL handling: mirror right/left alignment"
+      }
+    ],
+    "size": {
+      "control": "slider + stepper",
+      "unit": "pt",
+      "boundsFrom": "zone sizePt [default,min,max]"
+    },
+    "colour": {
+      "custom": true,
+      "guard": "warn when contrast with the background under the zone < 3:1"
+    },
+    "tracking": {
+      "min": 0,
+      "max": 0.3,
+      "step": 0.01,
+      "unit": "em"
+    },
+    "case": [
+      "as typed",
+      "UPPER"
+    ],
+    "overflow": "auto-shrink to min size; then the field turns red and export is blocked; text is clipped to its zone and never drawn outside it"
+  },
+  "fields": {
+    "fixed": [
+      "company",
+      "name"
+    ],
+    "optional": [
+      "tagline",
+      "title"
+    ],
+    "contacts": {
+      "default": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "maxRows": 5,
+      "behaviour": "rows stack in the contacts zone; more rows = smaller rows; one shared font size for all rows"
+    }
+  },
+  "drag": {
+    "movable": [
+      "logo",
+      "company",
+      "tagline",
+      "name",
+      "title",
+      "divider",
+      "contacts",
+      "qr"
+    ],
+    "safeMarginIn": 0.2,
+    "clamp": "editor-core.js clampToSafe(): a dragged element stops at the 0.2 in safe line, never closer to trim",
+    "noOverlap": "editor-core.js moveElement(): a drop onto another element is shortened to the last free position or rejected",
+    "resize": "editor-core.js resizeElement(): same clamp + overlap rules",
+    "snap": {
+      "toCentreLines": true,
+      "toSafeLine": true,
+      "thresholdIn": 0.04
+    }
+  },
+  "qr": {
+    "enabled": {
+      "default": false,
+      "toggle": true
+    },
+    "payload": {
+      "options": [
+        "auto",
+        "vcard",
+        "website"
+      ],
+      "default": "auto",
+      "autoRule": "vCard from the customer's own fields if module >= 0.40 mm at print size, else compact vCard, else website URL"
+    },
+    "styles": {
+      "dark": "dark modules, no box; for light backgrounds",
+      "light": "light (white or gold) modules, no box; for dark backgrounds. Inverted code: read by iPhone Camera and Google Lens; some old scanner apps do not",
+      "box": "dark modules on a white plate with a 4-module quiet zone; works on any background"
+    },
+    "guard": "a style is blocked when module colour vs. background under the zone < 4:1; tests/report.json qr lists the result per layout",
+    "quietZoneModules": 4,
+    "minSizeMm": 15,
+    "perLayoutAllowedStyles": {
+      "horizontal": [
+        "dark",
+        "box"
+      ],
+      "vertical": [
+        "dark",
+        "box"
+      ]
+    },
+    "colors": {
+      "dark": [
+        "#222222"
+      ],
+      "light": [
+        "#FFFFFF"
+      ],
+      "plate": [
+        "#FFFFFF"
+      ]
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "move": {
+      "min": -0.1,
+      "max": 0.1,
+      "step": 0.05,
+      "meaning": "grow/shrink the dot cluster (fraction of its reach)"
+    },
+    "mirror": {
+      "values": [
+        false,
+        true
+      ],
+      "meaning": "vertical front only: cluster moves to the bottom-left corner; ignored elsewhere (would hit text)"
+    },
+    "default": {
+      "front-horizontal": {
+        "move": 0.0,
+        "mirror": false,
+        "paper": "white"
+      },
+      "back-horizontal": {
+        "move": 0.0,
+        "mirror": false,
+        "paper": "white"
+      },
+      "front-vertical": {
+        "move": 0.0,
+        "mirror": false,
+        "paper": "white"
+      },
+      "back-vertical": {
+        "move": 0.0,
+        "mirror": false,
+        "paper": "white"
+      }
+    },
+    "guard": "tested range: text keeps contrast >= 3:1 against the background at every extreme (tests/report.json graphicRange)"
+  },
+  "export": {
+    "print": "PDF/PNG 300 dpi with 0.125 in bleed; CMYK conversion at print step",
+    "screen": "JPEG preview, trimmed, rounded corners"
+  }
+}

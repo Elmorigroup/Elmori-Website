@@ -11,17 +11,23 @@ with sync_playwright() as playwright:
     page.goto("http://127.0.0.1:8030/index.html", wait_until="domcontentloaded")
     page.locator("[data-product=cards]").first.click()
     tiles = page.locator("#business-cards .bc-tile")
-    assert tiles.count() == 4
+    assert tiles.count() == 7
     status = page.locator("#business-cards [role=status]")
     preview = page.locator("#business-cards canvas")
 
     def styles():
         return page.eval_on_selector_all("#style option", "os=>os.map(o=>!o.disabled)")
 
-    for i in [0,1,2,3,6,7,4,5]:
+    for i in [0,1,2,3,6,7,8,9,10,11,12,13,4,5]:
         tiles.nth(i // 2).locator("a").nth(1 + i % 2).click()
         page.check("#useQR")
-        assert styles() == [i < 2 or i >= 6, 2 <= i < 6, True], styles()
+        assert styles() == [i//2 in (0,3,5), i//2 in (1,2,6), True], (i,styles())
+        if i in (8,9):
+            assert page.locator("#style").evaluate("s=>s.selectedIndex") == 2
+            for surface in ("light","dark","split"):
+                page.select_option("#surface",surface)
+                assert preview.get_attribute("data-surface") == surface
+                assert preview.evaluate("c=>c.getContext('2d').getImageData(5,5,1,1).data[3]") < 255
         assert not status.inner_text(), status.inner_text()
         assert preview.evaluate("c=>[c.width,c.height]") == ([675,1125] if i%2 else [1125,675])
         for width in [1440, 390, 320, 820, 1280]:
@@ -33,7 +39,7 @@ with sync_playwright() as playwright:
                     && ['main', '#sound-toggle'].every(selector =>
                         document.querySelector(selector).getBoundingClientRect().bottom <= top);
             }""")
-        if i >= 6:
+        if i in (6,7):
             swatches = page.locator(".bc-swatches button")
             assert swatches.count() == 7
             for j in range(7):
@@ -53,6 +59,7 @@ with sync_playwright() as playwright:
             assert "darker" in status.inner_text()
             page.click("#resetColours")
             page.wait_for_function("() => document.querySelector('#paper').value === '#9b1c2e'")
+        if i >= 6:
             for key in ["phone2","email2"]:
                 page.select_option("#add", key)
                 page.get_by_label("Second "+key[:-1], exact=True).fill("Sample")
