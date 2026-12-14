@@ -1,5 +1,6 @@
 """Run with the same local server as business-cards.py."""
 import shutil
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 base = "http://127.0.0.1:8030/"
@@ -25,11 +26,28 @@ with sync_playwright() as pw:
                     '::before').backgroundImage.startsWith('url("data:image/')""")
                 page.locator(".closing [data-request]").click()
                 form = page.locator("#project-form")
-                form.locator("[name=name]").fill("Sample")
-                form.locator("[name=email]").fill("sample@example.com")
-                form.locator("textarea").fill("Test request")
+                page.evaluate("""() => {
+                    const click = HTMLAnchorElement.prototype.click;
+                    HTMLAnchorElement.prototype.click = function() {
+                        if (this.protocol === 'mailto:') window.draft = this.href;
+                        else click.call(this);
+                    };
+                }""")
+                form.get_by_role("button", name="Open email draft").click()
+                assert page.evaluate("!window.draft")
+                form.locator("[name=name]").fill("Renée & Co")
+                form.locator("[name=email]").fill("sample+test@example.com")
+                form.locator("select").select_option(label="Brochures & catalogues")
+                form.locator("textarea").fill("Test #1?\n50% & more")
                 form.locator("[type=submit]").click()
-                assert "not sent" in form.locator("#request-summary").inner_text()
+                draft = urlsplit(page.evaluate("window.draft"))
+                assert (draft.scheme, draft.path) == ("mailto", "arashtajrishi50@gmail.com")
+                assert parse_qs(draft.query) == {
+                    "subject": ["Elmori project: Brochures & catalogues"],
+                    "body": ["Name: Renée & Co\r\nEmail: sample+test@example.com\r\n"
+                             "Service: Brochures & catalogues\r\n\r\n"
+                             "Project description:\r\nTest #1?\r\n50% & more"]
+                }
                 assert page.url == base + path
             elif path == "templates.html":
                 assert page.input_value("#price") == ""

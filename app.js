@@ -80,24 +80,26 @@ document.addEventListener('click',event=>{
   if(el.matches('.menu-toggle')){const open=el.getAttribute('aria-expanded')!=='true';el.setAttribute('aria-expanded',String(open));document.querySelector('#main-nav').classList.toggle('open',open);return;}
   if(el.closest('#main-nav')){document.querySelector('#main-nav').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');}
 });
-// PLACEHOLDER: set the approved project inbox before enabling email delivery.
-const projectRecipient = '';
+// Interim inbox until each Elmori section has its own address.
+const projectRecipient = 'arashtajrishi50@gmail.com';
 const projectForm = document.querySelector('#project-form');
-if (projectRecipient) {
-  requestDialog.querySelector('.notice').textContent = 'Review and send your request in your email app.';
-  projectForm.querySelector('[type=submit]').textContent = 'Open email draft';
-}
-projectForm.addEventListener('submit',event=>{
-  event.preventDefault();const data=new FormData(event.target);const summary=document.querySelector('#request-summary');summary.replaceChildren();
-  const heading=document.createElement('strong');heading.textContent='Request preview — not sent';
-  const text=document.createElement('p');text.textContent=`${data.get('name')} · ${data.get('email')} · ${data.get('service')}`;
-  const description=document.createElement('p');description.textContent=data.get('description');
-  if (projectRecipient) {
-    location.href='mailto:'+projectRecipient+'?subject=Elmori%20project&body='+encodeURIComponent(text.textContent+'\n'+description.textContent);
-    return;
-  }
-  const note=document.createElement('p');note.textContent='You can copy this summary for your records.';
-  summary.append(heading,text,description,note);summary.scrollIntoView({block:'nearest'});
+requestDialog.querySelector('.notice').textContent = 'Review and send your request in your email app.';
+projectForm.querySelector('[type=submit]').textContent = 'Open email draft';
+projectForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(projectForm);
+  const subject = `Elmori project: ${data.get('service')}`;
+  const body = [
+    `Name: ${data.get('name')}`,
+    `Email: ${data.get('email')}`,
+    `Service: ${data.get('service')}`,
+    '',
+    'Project description:',
+    data.get('description')
+  ].join('\n').replace(/\r?\n/g, '\r\n');
+  const draft = document.createElement('a');
+  draft.href = `mailto:${projectRecipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  draft.click();
 });
 function setTheme(theme){document.documentElement.dataset.theme=theme;document.querySelectorAll('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===theme)));}
 setTheme(new URLSearchParams(location.search).get('theme')==='light'?'light':'dark');
