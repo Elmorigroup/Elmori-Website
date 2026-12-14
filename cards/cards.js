@@ -1,12 +1,17 @@
 (() => {
   const designs = [
-    ["elmori-ref01-diagonal-gold-v0.2", "Black & Gold Diagonal"],
-    ["sample-new-elmori-card-02", "Navy Chevron Gold"],
-    ["sample-new-elmori-card-03", "Navy Geometric Gold"],
+    ["elmori-ref01-diagonal-gold-v0.2", "Black & Gold Diagonal", ""],
+    ["sample-new-elmori-card-02", "Navy Chevron Gold", "navy"],
+    ["sample-new-elmori-card-03", "Navy Geometric Gold", "navy-geometric"],
     ["card-ref02-colour-wave", "Curved Colour Wave"],
     ["ref07-clear-frost-pvc", "Clear Frosted PVC"],
     ["ref03-minimal-dots", "White Minimal Dots"],
     ["ref09-neon-line", "Black Neon Glow"],
+    ["ref04a-gold-lines", "Gold Lines"],
+    ["ref04b-gold-frame", "Gold Frame"],
+    ["ref04c-qr-hero", "QR Hero"],
+    ["ref06-navy-split", "Navy Split"],
+    ["ref10-blue-wave", "Blue Wave", "blue-wave"],
   ];
   const family = {
     flyer: "Flyer", folder: "Folder", rollup: "Roll-up",
@@ -14,12 +19,16 @@
     env9x12: "Envelope 9 × 12 · A4 / Catalog",
     post: "Social post", story: "Social story",
   };
-  function familyLinks(index) {
-    if (index !== 0 && index !== 1) return "";
-    const prefix = index === 1 ? "navy-" : "";
+  function familyLinks(index, compact = false) {
+    const [, name, key] = designs[index];
+    if (key === undefined) return "";
+    const prefix = key ? key + "-" : "";
     const links = Object.entries(family).map(([key, label]) =>
       `<a href="?family=${prefix}${key}#business-cards">${label}</a>`);
-    return `<aside><strong>Match ${designs[index][1]}</strong><div class="bc-line">${links.join("")}</div></aside>`;
+    const menu = `<div class="bc-line">${links.join("")}</div>`;
+    return compact
+      ? `<details><summary>Matching templates</summary>${menu}</details>`
+      : `<aside><strong>Match ${name}</strong>${menu}</aside>`;
   }
   const root = document.querySelector("#business-cards");
   const choices = ["horizontal", "vertical"];
@@ -28,7 +37,7 @@
       .map(
         ([folder, name], i) => `<article class="bc-tile">
 <a href="#business-cards" data-design="${i}" data-layout="horizontal"><img loading="lazy" src="cards/${folder}/preview-horizontal.jpg" alt="Edit ${name} horizontal"></a>
-<strong>${name}</strong>${choices.map((l) => `<a href="#business-cards" data-design="${i}" data-layout="${l}">${l === "horizontal" ? "Horizontal" : "Vertical"}</a>`).join("")}</article>`,
+<strong>${name}</strong>${choices.map((l) => `<a href="#business-cards" data-design="${i}" data-layout="${l}">${l === "horizontal" ? "Horizontal" : "Vertical"}</a>`).join("")}${familyLinks(i, true)}</article>`,
       )
       .join("");
   function gallery() {
@@ -68,10 +77,13 @@
     openTemplate(folder, name, link.dataset.layout, Number(link.dataset.design));
   });
   const route = new URLSearchParams(location.search).get("family") || "";
-  const navy = route.startsWith("navy-");
-  const product = route === "envelope" ? "env10" : route.replace(/^navy-/, "");
-  if (Object.hasOwn(family, product))
-    openTemplate((navy ? "family/navy/" : "family/") + product, family[product], product, navy ? 1 : 0);
+  const product = route === "envelope" ? "env10" : route.split("-").pop();
+  if (Object.hasOwn(family, product)) {
+    const key = route === "envelope" || route === product ? "" : route.slice(0, -product.length - 1);
+    const index = designs.findIndex(([, , familyKey]) => familyKey === key);
+    if (index >= 0)
+      openTemplate("family/" + (key ? key + "/" : "") + product, family[product], product, index);
+  }
 
   async function loadImage(src) {
     const img = new Image();
@@ -124,6 +136,7 @@
     camera: "M-6 -5 H6 V5 H-6 Z M-3 0 A3 3 0 1 0 3 0 A3 3 0 1 0 -3 0",
   };
   const labels = {
+    qrLabel: "QR caption",
     monogram: "Monogram", message: "Message",
     headline: "Headline", subhead: "Subheading", offer: "Call to action",
     body: "Body", services: "Services", letter: "Letter", footer: "Footer",
@@ -177,6 +190,7 @@
       email: "sample@example.com",
       website: "example.com",
     };
+    if (zones.qrLabel) values.qrLabel = "Scan to save";
     if (tpl.linkedCard) {
       for (const k of Object.keys(values)) delete values[k];
       for (const k of details) values[k] = "Sample " + labels[k].toLowerCase();

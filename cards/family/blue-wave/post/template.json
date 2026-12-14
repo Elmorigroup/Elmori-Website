@@ -1,0 +1,241 @@
+{
+  "id": "elmori-ref10-blue-wave-post",
+  "name": "Blue Wave · Social post 1080 x 1080 px",
+  "family": "elmori-ref10-blue-wave",
+  "linkedCard": "elmori-ref10-blue-wave",
+  "note": "",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 72 dpi (1 pt = 1 px for social)"
+  },
+  "print": {
+    "trimPx": [
+      1080,
+      1080
+    ],
+    "dpi": 72,
+    "bleedIn": 0.0,
+    "safePx": {
+      "l": 60,
+      "t": 60,
+      "r": 60,
+      "b": 60
+    }
+  },
+  "guides": {
+    "post": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        1080,
+        1080
+      ],
+      "dpi": 72,
+      "bleed": [
+        -0.0,
+        -0.0,
+        1.0,
+        1.0
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.05556,
+        0.05556,
+        0.88889,
+        0.88889
+      ],
+      "safeMarginPx": {
+        "l": 60,
+        "t": 60,
+        "r": 60,
+        "b": 60
+      },
+      "bleedIn": 0.0
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.01,
+        "max": 0.02,
+        "step": 0.005,
+        "meaning": "raise/lower the waves; positive = away from the text"
+      },
+      "rotate": {
+        "min": -40,
+        "max": 40,
+        "step": 10,
+        "unit": "deg of wave phase",
+        "meaning": "shift the wave pattern sideways"
+      }
+    },
+    "default": {
+      "front": {
+        "close": "bottom",
+        "base": 0.84,
+        "amp": 0.03,
+        "cycles": 1.1
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "post": {
+      "trimPx": [
+        1080,
+        1080
+      ],
+      "front": {
+        "base": "base/post-front.png",
+        "baseSvg": "base/post-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.07,
+              0.07,
+              0.13,
+              0.13
+            ],
+            "fit": "contain",
+            "sampleColor": "#0A3D7A"
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.23,
+              0.1,
+              0.6,
+              0.06
+            ],
+            "field": "company",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              30,
+              20,
+              36
+            ],
+            "color": "#1B2430",
+            "align": "left",
+            "tracking": 0.06,
+            "case": "upper"
+          },
+          "headline": {
+            "type": "text",
+            "box": [
+              0.07,
+              0.33,
+              0.86,
+              0.12
+            ],
+            "field": "headline",
+            "font": "Anton",
+            "sizePt": [
+              80,
+              44,
+              96
+            ],
+            "color": "#0A3D7A",
+            "align": "left",
+            "case": "upper"
+          },
+          "subhead": {
+            "type": "text",
+            "box": [
+              0.07,
+              0.46,
+              0.86,
+              0.05
+            ],
+            "field": "subhead",
+            "font": "Poppins-Light",
+            "sizePt": [
+              30,
+              20,
+              36
+            ],
+            "color": "#5A6472",
+            "align": "left"
+          },
+          "message": {
+            "type": "text",
+            "box": [
+              0.07,
+              0.54,
+              0.86,
+              0.05
+            ],
+            "field": "message",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              30,
+              20,
+              36
+            ],
+            "color": "#0A3D7A",
+            "align": "left"
+          },
+          "handle": {
+            "type": "text",
+            "box": [
+              0.07,
+              0.63,
+              0.86,
+              0.04
+            ],
+            "field": "handle",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              24,
+              16,
+              28
+            ],
+            "color": "#1B2430",
+            "align": "left"
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

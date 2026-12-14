@@ -1,0 +1,230 @@
+{
+  "id": "elmori-ref10-blue-wave-letterhead",
+  "name": "Blue Wave · Letterhead 8.5 x 11 in",
+  "family": "elmori-ref10-blue-wave",
+  "linkedCard": "elmori-ref10-blue-wave",
+  "note": "",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 300 dpi"
+  },
+  "print": {
+    "trimIn": [
+      8.5,
+      11.0
+    ],
+    "dpi": 300,
+    "bleedIn": 0.125,
+    "safeIn": 0.25
+  },
+  "guides": {
+    "letterhead": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        2550.0,
+        3300.0
+      ],
+      "dpi": 300,
+      "bleed": [
+        -0.01471,
+        -0.01136,
+        1.02941,
+        1.02273
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.02941,
+        0.02273,
+        0.94118,
+        0.95455
+      ],
+      "safeMarginPx": {
+        "l": 75.0,
+        "t": 75.0,
+        "r": 75.0,
+        "b": 75.0
+      },
+      "bleedIn": 0.125,
+      "trimIn": [
+        8.5,
+        11.0
+      ],
+      "safeMarginIn": {
+        "l": 0.25,
+        "t": 0.25,
+        "r": 0.25,
+        "b": 0.25
+      }
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.01,
+        "max": 0.02,
+        "step": 0.005,
+        "meaning": "raise/lower the waves; positive = away from the text"
+      },
+      "rotate": {
+        "min": -40,
+        "max": 40,
+        "step": 10,
+        "unit": "deg of wave phase",
+        "meaning": "shift the wave pattern sideways"
+      }
+    },
+    "default": {
+      "front": {
+        "close": "bottom",
+        "base": 0.968,
+        "amp": 0.008,
+        "cycles": 1.4
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "letterhead": {
+      "trimPx": [
+        2550.0,
+        3300.0
+      ],
+      "front": {
+        "base": "base/letterhead-front.png",
+        "baseSvg": "base/letterhead-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.07,
+              0.04,
+              0.1,
+              0.06
+            ],
+            "fit": "contain",
+            "sampleColor": "#0A3D7A"
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.19,
+              0.045,
+              0.5,
+              0.025
+            ],
+            "field": "company",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              18,
+              12,
+              22
+            ],
+            "color": "#1B2430",
+            "align": "left",
+            "tracking": 0.06,
+            "case": "upper"
+          },
+          "tagline": {
+            "type": "text",
+            "box": [
+              0.19,
+              0.075,
+              0.5,
+              0.012
+            ],
+            "field": "tagline",
+            "font": "Poppins-Light",
+            "sizePt": [
+              8,
+              6,
+              9.5
+            ],
+            "color": "#0A3D7A",
+            "align": "left",
+            "tracking": 0.2,
+            "case": "upper"
+          },
+          "letter": {
+            "type": "paragraph",
+            "box": [
+              0.1,
+              0.15,
+              0.8,
+              0.68
+            ],
+            "align": "left",
+            "lineHeight": 1.5,
+            "field": "letter",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              11,
+              9,
+              12
+            ],
+            "color": "#222222"
+          },
+          "footer": {
+            "type": "text",
+            "box": [
+              0.07,
+              0.845,
+              0.86,
+              0.02
+            ],
+            "field": "footer",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              8.5,
+              6.5,
+              9.5
+            ],
+            "color": "#5A6472",
+            "align": "center"
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

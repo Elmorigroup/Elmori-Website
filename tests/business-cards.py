@@ -11,17 +11,33 @@ with sync_playwright() as playwright:
     page.goto("http://127.0.0.1:8030/index.html", wait_until="domcontentloaded")
     page.locator("[data-product=cards]").first.click()
     tiles = page.locator("#business-cards .bc-tile")
-    assert tiles.count() == 7
+    assert tiles.count() == 12
     status = page.locator("#business-cards [role=status]")
     preview = page.locator("#business-cards canvas")
 
     def styles():
         return page.eval_on_selector_all("#style option", "os=>os.map(o=>!o.disabled)")
 
-    for i in [0,1,2,3,6,7,8,9,10,11,12,13,4,5]:
+    for design, prefix in [(2, "navy-geometric"), (11, "blue-wave")]:
+        menu = tiles.nth(design).locator("details")
+        menu.locator("summary").click()
+        links = menu.locator("a")
+        assert links.count() == 8
+        assert all(f"?family={prefix}-" in url for url in links.evaluate_all("ls=>ls.map(a=>a.href)"))
+        for width in (1440, 320):
+            page.set_viewport_size(dict(width=width, height=850))
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        menu.locator("summary").click()
+
+    # Keep Navy Geometric vertical open for the editing tests below.
+    for i in [0,1,2,3,*range(6,24),4,5]:
         tiles.nth(i // 2).locator("a").nth(1 + i % 2).click()
         page.check("#useQR")
-        assert styles() == [i//2 in (0,3,5), i//2 in (1,2,6), True], (i,styles())
+        assert styles() == [i//2 in (0,3,5,9,11), i//2 in (1,2,6,7,8,10), True], (i,styles())
+        if i in (18,19):
+            caption = page.get_by_label("QR caption", exact=True)
+            assert caption.input_value() == "Scan to save"
+            caption.fill("Save contact")
         if i in (8,9):
             assert page.locator("#style").evaluate("s=>s.selectedIndex") == 2
             for surface in ("light","dark","split"):

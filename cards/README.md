@@ -4,7 +4,7 @@ Open /index.html#business-cards on the static site. Each design directory contai
 
 Run the supplied geometry checks from the repository root.
 
-    for file in cards/*/template.json cards/family/*/template.json cards/family/navy/*/template.json; do node tests/editor-core.test.js "$file"; done
+    for file in cards/*/template.json cards/family/*/template.json cards/family/*/*/template.json; do node tests/editor-core.test.js "$file"; done
 
 Serve the repository with python -m http.server 8030 --bind 127.0.0.1 and run python tests/business-cards.py and python tests/family.py with Playwright and Chromium installed.
 
@@ -18,8 +18,8 @@ To reproduce qr.min.js, install qrcode-generator@2.0.4, jsqr@1.4.0 and esbuild@0
 
 The locally hosted Latin fonts are from Fontsource. Licences are included alongside the files.
 
-The gallery contains seven cards in horizontal and vertical layouts. The PVC preview uses a CSS surface behind the transparent artwork. Switching surfaces leaves the print pixels unchanged. PVC QR codes always use a white plate. Minimal Dots allows dark or boxed codes and Neon allows light or boxed codes, subject to contrast and local decoding.
+The gallery contains twelve cards in horizontal and vertical layouts. The PVC preview uses a CSS surface behind the transparent artwork. Switching surfaces leaves the print pixels unchanged. PVC QR codes always use a white plate. Minimal Dots allows dark or boxed codes and Neon allows light or boxed codes, subject to contrast and local decoding.
 
 ## Matching designs
 
-Black & Gold Diagonal uses /index.html?family=flyer#business-cards. Navy Chevron Gold uses /index.html?family=navy-flyer#business-cards. Both support flyer, folder, rollup, letterhead, env10, env9x12, post and story. The original envelope link opens the redesigned Black & Gold #10. Each editor reads its own trim, bleed, resolution, safe margins and editable zones. Reserved postal zones stay fixed.
+Black & Gold Diagonal uses /index.html?family=flyer#business-cards. Navy Chevron Gold uses /index.html?family=navy-flyer#business-cards. Navy Geometric Gold uses ?family=navy-geometric-flyer and Blue Wave uses ?family=blue-wave-flyer. All four support flyer, folder, rollup, letterhead, env10, env9x12, post and story. The original envelope link opens the redesigned Black & Gold #10. Each editor reads its own trim, bleed, resolution, safe margins and editable zones. Reserved postal zones stay fixed.
