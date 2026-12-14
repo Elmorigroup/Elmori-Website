@@ -5,8 +5,8 @@ const products = {
   rollups: { title: 'Roll-up banners', service: 'Roll-up banners', kind: 'rollups', desc: 'A strong presence for your space, event or presentation.', details: 'Present your business in a clear, readable vertical format. Artwork size and stand specifications are confirmed before production.' },
   brochures: { title: 'Brochures & catalogues', service: 'Brochures & catalogues', kind: 'brochures', desc: 'Your products and services, brought together beautifully.', details: 'Bring your story, services or product range into a coherent printed piece. Page count, format, copy and imagery are agreed before design begins.' },
   packaging: { title: 'Packaging', service: 'Packaging', kind: 'packaging', desc: 'Boxes, bags and thoughtful details with a shared identity.', details: 'Extend your visual identity to packaging and paper bags. Suitable formats, materials, dielines and production availability will be confirmed for each request.' },
-  identity: { title: 'Brand identity', service: 'Brand identity', kind: 'identity', desc: 'A coherent identity, from your logo to your printed materials.', details: 'Build a consistent visual direction through logo design, typography, colour and stationery. The Elmori logo shown in this preview is the owner-supplied artwork, not a generated wordmark.' },
-  video: { title: 'Video, motion & animation', service: 'Video, motion & animation', kind: 'identity', desc: 'Stories made for screens.', details: 'A reserved space for video, motion graphics and animation, including YouTube, TikTok and social content. The showreel and individual project pages are coming soon.' }
+  identity: { title: 'Brand identity', service: 'Brand identity', kind: 'identity', desc: 'A coherent identity, from your logo to your printed materials.', details: 'Build a consistent visual direction through logo design, typography, colour and stationery.' },
+  video: { title: 'Video, motion & animation', service: 'Video, motion & animation', kind: 'identity', desc: 'Stories made for screens.', details: 'Video, motion graphics and animation for YouTube, TikTok and other social channels. The showreel and individual project pages are coming soon.' }
 };
 const serviceGroups = [
   ['Design & print', [['Business cards','cards'],['Flyers','flyers'],['Brochures & catalogues','brochures'],['Roll-up banners','rollups'],['Labels & stickers',null]]],
@@ -26,7 +26,7 @@ function artwork(kind) {
 }
 function hydrateMockups(root=document) { root.querySelectorAll('.mockup[data-kind]').forEach(el => { el.innerHTML = artwork(el.dataset.kind); }); }
 document.querySelector('#product-grid').innerHTML = Object.entries(products).filter(([id])=>id!=='video').map(([id,p])=>`<article class="product-card"><button data-product="${id}" aria-label="Explore ${p.title}"><div class="mockup" data-kind="${p.kind}"></div><div class="product-copy"><h3>${p.title}</h3><p>${p.desc}</p><span class="view">Explore product <span aria-hidden="true">→</span></span></div></button></article>`).join('');
-document.querySelector('#service-directory').innerHTML = serviceGroups.map(([title,items])=>`<div class="directory-group"><h3>${title}</h3><ul>${items.map(([name,id])=>`<li><button ${id?`data-service="${id}"`:'disabled aria-disabled="true"'}>${name}${!id?'<span class="soon">Coming soon</span>':'<span aria-hidden="true">↗</span>'}</button></li>`).join('')}</ul></div>`).join('');
+document.querySelector('#service-directory').innerHTML = serviceGroups.map(([title,items])=>`<div class="directory-group"><h3>${title}</h3><ul>${items.map(([name,id])=>`<li><button ${id?`data-service="${id}"`:'disabled aria-disabled="true"'}>${name}${!id?'<span class="soon">Coming soon</span>':'<span class="diagonal-arrow" aria-hidden="true">→</span>'}</button></li>`).join('')}</ul></div>`).join('');
 document.querySelector('#industry-list').innerHTML = industries.map((name,i)=>`<button data-industry="${i}" aria-pressed="${i===0}">${name}</button>`).join('');
 hydrateMockups();
 function renderTemplates() {
@@ -45,7 +45,7 @@ function showDetail(title,content) {
 }
 function showProduct(id) {
   const p=products[id];
-  showDetail(p.title,`<div class="mockup" data-kind="${p.kind}"></div><p>${p.details}</p>${id==='video'?'<p class="notice">Showreel coming soon. No video is available in this concept preview.</p>':`<div class="dialog-links"><button data-browse="${id}">Browse layout concepts →</button></div>`}<button class="button" data-request="${p.service}">Discuss this project <span aria-hidden="true">↗</span></button><p class="local-note">Local concept preview. This opens a demonstration form; nothing is submitted.</p>`);
+  showDetail(p.title,`<div class="mockup" data-kind="${p.kind}"></div><p>${p.details}</p>${id==='video'?'<p class="notice">Watch our promotional video at the top of the homepage.</p>':`<div class="dialog-links"><button data-browse="${id}">Browse layout concepts →</button></div>`}<button class="button" data-request="${p.service}">Discuss this project <span class="diagonal-arrow" aria-hidden="true">→</span></button>`);
 }
 function openRequest(service,description='') {
   if(detailDialog.open) detailDialog.close();
@@ -56,9 +56,9 @@ function openRequest(service,description='') {
   requestDialog.showModal();
 }
 const infoContent={
-  about:['From Design to Print.', '<p>Elmori Graphics brings graphic design, brand identity and printed materials into one consistent visual language.</p><p>The full studio introduction is being prepared. No client claims, awards or testimonials have been added to this preview.</p>'],
-  contact:['Let’s connect.', '<p>Official website: <a href="https://elmori.ca">elmori.ca</a></p><p>Phone, email and location will be added after confirmation. Contact details shown in older mockups have not been treated as verified.</p><button class="button" data-request="Custom project">Preview a project request ↗</button>'],
-  digital:['Digital & social design.', '<p>Posts, stories and banners that follow your visual identity across screens. Share the channels and formats you need; scope and delivery are confirmed for each project.</p><button class="button" data-request="Custom project">Discuss digital content ↗</button>'],
+  about:['From Design to Print.', '<p>Elmori Graphics brings graphic design, brand identity and printed materials into one consistent visual language.</p>'],
+  contact:['Let’s connect.', '<p>Official website: <a href="https://elmori.ca">elmori.ca</a></p><button class="button" data-request="Custom project">Start your project <span class="diagonal-arrow" aria-hidden="true">→</span></button>'],
+  digital:['Digital & social design.', '<p>Posts, stories and banners that follow your visual identity across screens. Share the channels and formats you need; scope and delivery are confirmed for each project.</p><button class="button" data-request="Custom project">Discuss digital content <span class="diagonal-arrow" aria-hidden="true">→</span></button>'],
   artwork:['Prepare your artwork.', '<p>Start with your original logo, final text and the highest-quality images available. We will confirm the correct dimensions, bleed, colour requirements and export settings for the selected product.</p><p>Product-specific checklists are coming soon. Please do not assume one set of dimensions suits every printer or product.</p>']
 };
 function navigateSection(id) {
@@ -74,18 +74,29 @@ document.addEventListener('click',event=>{
   if(el.dataset.request){openRequest(el.dataset.request);return;}
   if(el.dataset.info){const item=infoContent[el.dataset.info];showDetail(...item);return;}
   if(el.dataset.service){const id=el.dataset.service;if(products[id])showProduct(id);else if(infoContent[id])showDetail(...infoContent[id]);else navigateSection(id);return;}
-  if(el.dataset.browse){const id=el.dataset.browse;if(['cards','flyers','brochures','rollups'].includes(id)){document.querySelector('#template-product').value=id;renderTemplates();navigateSection('templates');}else showDetail('Custom design direction','<p>For packaging and identity work, tell us what you need and we will help define a direction. A dedicated collection is being prepared.</p><button class="button" data-request="Custom project">Discuss your project ↗</button>');return;}
+  if(el.dataset.browse){const id=el.dataset.browse;if(['cards','flyers','brochures','rollups'].includes(id)){document.querySelector('#template-product').value=id;renderTemplates();navigateSection('templates');}else showDetail('Custom design direction','<p>For packaging and identity work, tell us what you need and we will help define a direction. A dedicated collection is being prepared.</p><button class="button" data-request="Custom project">Discuss your project <span class="diagonal-arrow" aria-hidden="true">→</span></button>');return;}
   if(el.dataset.industry!==undefined){selectedIndustry=industries[Number(el.dataset.industry)];document.querySelectorAll('[data-industry]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));renderTemplates();return;}
   if(el.dataset.template){const p=products[document.querySelector('#template-product').value];openRequest(p.service,`I am interested in the ${el.dataset.template} layout concept for ${selectedIndustry}.`);return;}
   if(el.matches('.menu-toggle')){const open=el.getAttribute('aria-expanded')!=='true';el.setAttribute('aria-expanded',String(open));document.querySelector('#main-nav').classList.toggle('open',open);return;}
   if(el.closest('#main-nav')){document.querySelector('#main-nav').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');}
 });
-document.querySelector('#project-form').addEventListener('submit',event=>{
+// PLACEHOLDER: set the approved project inbox before enabling email delivery.
+const projectRecipient = '';
+const projectForm = document.querySelector('#project-form');
+if (projectRecipient) {
+  requestDialog.querySelector('.notice').textContent = 'Review and send your request in your email app.';
+  projectForm.querySelector('[type=submit]').textContent = 'Open email draft';
+}
+projectForm.addEventListener('submit',event=>{
   event.preventDefault();const data=new FormData(event.target);const summary=document.querySelector('#request-summary');summary.replaceChildren();
   const heading=document.createElement('strong');heading.textContent='Request preview — not sent';
   const text=document.createElement('p');text.textContent=`${data.get('name')} · ${data.get('email')} · ${data.get('service')}`;
   const description=document.createElement('p');description.textContent=data.get('description');
-  const note=document.createElement('p');note.textContent='This demonstration does not transmit or store your details. A submission service will be connected before launch.';
+  if (projectRecipient) {
+    location.href='mailto:'+projectRecipient+'?subject=Elmori%20project&body='+encodeURIComponent(text.textContent+'\n'+description.textContent);
+    return;
+  }
+  const note=document.createElement('p');note.textContent='You can copy this summary for your records.';
   summary.append(heading,text,description,note);summary.scrollIntoView({block:'nearest'});
 });
 function setTheme(theme){document.documentElement.dataset.theme=theme;document.querySelectorAll('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===theme)));}
