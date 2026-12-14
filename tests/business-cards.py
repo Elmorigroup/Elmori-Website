@@ -18,7 +18,10 @@ with sync_playwright() as playwright:
     def styles():
         return page.eval_on_selector_all("#style option", "os=>os.map(o=>!o.disabled)")
 
-    for design, prefix in [(2, "navy-geometric"), (11, "blue-wave")]:
+    for design, prefix in [
+        (2, "navy-geometric"), (3, "colour-wave"), (5, "minimal-dots"),
+        (6, "neon-line"), (11, "blue-wave"),
+    ]:
         menu = tiles.nth(design).locator("details")
         menu.locator("summary").click()
         links = menu.locator("a")

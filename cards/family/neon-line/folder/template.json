@@ -1,0 +1,326 @@
+{
+  "id": "elmori-ref09-neon-line-folder",
+  "name": "Neon Line · Folder cover 9 x 12 in",
+  "family": "elmori-ref09-neon-line",
+  "linkedCard": "elmori-ref09-neon-line",
+  "note": "",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 300 dpi"
+  },
+  "print": {
+    "trimIn": [
+      9.0,
+      12.0
+    ],
+    "dpi": 300,
+    "bleedIn": 0.125,
+    "safeIn": 0.375
+  },
+  "guides": {
+    "folder": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        2700.0,
+        3600.0
+      ],
+      "dpi": 300,
+      "bleed": [
+        -0.01389,
+        -0.01042,
+        1.02778,
+        1.02083
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.04167,
+        0.03125,
+        0.91667,
+        0.9375
+      ],
+      "safeMarginPx": {
+        "l": 112.5,
+        "t": 112.5,
+        "r": 112.5,
+        "b": 112.5
+      },
+      "bleedIn": 0.125,
+      "trimIn": [
+        9.0,
+        12.0
+      ],
+      "safeMarginIn": {
+        "l": 0.375,
+        "t": 0.375,
+        "r": 0.375,
+        "b": 0.375
+      }
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.01,
+        "max": 0.01,
+        "step": 0.005,
+        "meaning": "slide the light line sideways"
+      },
+      "rotate": {
+        "min": -30,
+        "max": 30,
+        "step": 10,
+        "unit": "% glow strength",
+        "meaning": "glow strength (+/- 30%)"
+      }
+    },
+    "default": {
+      "front": {
+        "lines": [
+          {
+            "dir": "v",
+            "pos": 0.5,
+            "segs": [
+              [
+                -0.2,
+                0.22
+              ],
+              [
+                0.66,
+                1.2
+              ]
+            ]
+          }
+        ]
+      },
+      "back": {
+        "lines": [
+          {
+            "dir": "v",
+            "pos": 0.12,
+            "segs": [
+              [
+                -0.2,
+                1.2
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "folder": {
+      "trimPx": [
+        2700.0,
+        3600.0
+      ],
+      "front": {
+        "base": "base/folder-front.png",
+        "baseSvg": "base/folder-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.35,
+              0.33,
+              0.3,
+              0.14
+            ],
+            "fit": "contain",
+            "sampleColor": "#F2F4F7"
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.5,
+              0.8,
+              0.05
+            ],
+            "field": "company",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              34,
+              20,
+              42
+            ],
+            "color": "#F2F4F7",
+            "align": "center",
+            "tracking": 0.16,
+            "case": "upper"
+          },
+          "tagline": {
+            "type": "text",
+            "box": [
+              0.1,
+              0.56,
+              0.8,
+              0.02
+            ],
+            "field": "tagline",
+            "font": "Poppins-Light",
+            "sizePt": [
+              15,
+              10,
+              18
+            ],
+            "color": "#AEB4BE",
+            "align": "center",
+            "tracking": 0.24,
+            "case": "upper"
+          }
+        }
+      },
+      "back": {
+        "base": "base/folder-back.png",
+        "baseSvg": "base/folder-back.svg",
+        "zones": {
+          "company": {
+            "type": "text",
+            "box": [
+              0.25,
+              0.1,
+              0.65,
+              0.04
+            ],
+            "field": "company",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              28,
+              16,
+              34
+            ],
+            "color": "#F2F4F7",
+            "align": "left",
+            "tracking": 0.12,
+            "case": "upper"
+          },
+          "tagline": {
+            "type": "text",
+            "box": [
+              0.25,
+              0.145,
+              0.65,
+              0.018
+            ],
+            "field": "tagline",
+            "font": "Poppins-Light",
+            "sizePt": [
+              12,
+              8,
+              14
+            ],
+            "color": "#16E0F0",
+            "align": "left",
+            "tracking": 0.2,
+            "case": "upper"
+          },
+          "contacts": {
+            "type": "stack",
+            "box": [
+              0.25,
+              0.21,
+              0.5,
+              0.15
+            ],
+            "rowMaxH": 0.03,
+            "maxRows": 5,
+            "icon": {
+              "side": "left",
+              "diameter": 0.62,
+              "strokePt": 1.3866666666666667,
+              "color": "#16E0F0"
+            },
+            "text": {
+              "font": "Poppins-Regular",
+              "sizePt": [
+                13,
+                9,
+                15
+              ],
+              "color": "#F2F4F7",
+              "align": "left"
+            }
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.25,
+              0.4,
+              0.0,
+              0.12
+            ],
+            "optional": true,
+            "defaultStyle": "light",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#111111"
+              ],
+              "light": [
+                "#F2F4F7"
+              ],
+              "plate": [
+                "#FFFFFF"
+              ]
+            },
+            "allowedStyles": [
+              "light",
+              "box"
+            ],
+            "blockedStyles": [
+              "dark"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

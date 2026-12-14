@@ -1,0 +1,325 @@
+{
+  "id": "elmori-ref03-minimal-dots-rollup",
+  "name": "Minimal Dots · Roll-up banner 33 x 80 in",
+  "family": "elmori-ref03-minimal-dots",
+  "linkedCard": "elmori-ref03-minimal-dots",
+  "note": "",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 100 dpi"
+  },
+  "print": {
+    "trimIn": [
+      33.0,
+      80.0
+    ],
+    "dpi": 100,
+    "bleedIn": 0.125,
+    "safePx": {
+      "l": 100,
+      "t": 100,
+      "r": 100,
+      "b": 400
+    },
+    "hiddenBottomIn": 3.0
+  },
+  "guides": {
+    "rollup": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        3300.0,
+        8000.0
+      ],
+      "dpi": 100,
+      "bleed": [
+        -0.00379,
+        -0.00156,
+        1.00758,
+        1.00313
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.0303,
+        0.0125,
+        0.93939,
+        0.9375
+      ],
+      "safeMarginPx": {
+        "l": 100,
+        "t": 100,
+        "r": 100,
+        "b": 400
+      },
+      "bleedIn": 0.125,
+      "trimIn": [
+        33.0,
+        80.0
+      ],
+      "safeMarginIn": {
+        "l": 1.0,
+        "t": 1.0,
+        "r": 1.0,
+        "b": 4.0
+      },
+      "hiddenBottomIn": 3.0,
+      "hidden": [
+        0,
+        0.9625,
+        1,
+        0.0375
+      ],
+      "hiddenNote": "may disappear into the stand; safe box already ends 1 in above it; confirm the hidden height with the printer"
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.1,
+        "max": 0.1,
+        "step": 0.05,
+        "meaning": "grow/shrink the dot clusters"
+      },
+      "rotate": {
+        "min": 0,
+        "max": 0,
+        "step": 0,
+        "meaning": "not used"
+      }
+    },
+    "default": {
+      "front": {
+        "clusters": [
+          [
+            [
+              1,
+              1
+            ],
+            0.25
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            0.08
+          ]
+        ]
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "rollup": {
+      "trimPx": [
+        3300.0,
+        8000.0
+      ],
+      "front": {
+        "base": "base/rollup-front.png",
+        "baseSvg": "base/rollup-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.3,
+              0.05,
+              0.4,
+              0.08
+            ],
+            "fit": "contain",
+            "sampleColor": "#222222"
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.14,
+              0.84,
+              0.025
+            ],
+            "field": "company",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              90,
+              56,
+              110
+            ],
+            "color": "#222222",
+            "align": "center",
+            "tracking": 0.08,
+            "case": "upper"
+          },
+          "headline": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.21,
+              0.84,
+              0.06
+            ],
+            "field": "headline",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              170,
+              90,
+              210
+            ],
+            "color": "#0E6F78",
+            "align": "center"
+          },
+          "subhead": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.275,
+              0.84,
+              0.024
+            ],
+            "field": "subhead",
+            "font": "Poppins-Light",
+            "sizePt": [
+              90,
+              56,
+              104
+            ],
+            "color": "#5A5A5A",
+            "align": "center"
+          },
+          "services": {
+            "type": "paragraph",
+            "box": [
+              0.08,
+              0.32,
+              0.84,
+              0.21
+            ],
+            "align": "left",
+            "lineHeight": 1.55,
+            "field": "services",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              110,
+              70,
+              130
+            ],
+            "color": "#222222"
+          },
+          "divider": {
+            "type": "line",
+            "box": [
+              0.08,
+              0.545,
+              0.2,
+              0.002
+            ],
+            "strokePt": 4,
+            "color": "#0E6F78"
+          },
+          "contacts": {
+            "type": "stack",
+            "box": [
+              0.08,
+              0.57,
+              0.55,
+              0.18
+            ],
+            "rowMaxH": 0.036,
+            "maxRows": 5,
+            "icon": {
+              "side": "left",
+              "diameter": 0.62,
+              "strokePt": 9.813333333333334,
+              "color": "#0E6F78"
+            },
+            "text": {
+              "font": "Poppins-Regular",
+              "sizePt": [
+                92,
+                60,
+                104
+              ],
+              "color": "#222222",
+              "align": "left"
+            }
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.08,
+              0.77,
+              0.0,
+              0.1
+            ],
+            "optional": true,
+            "defaultStyle": "dark",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#222222"
+              ],
+              "light": [
+                "#FFFFFF"
+              ],
+              "plate": [
+                "#FFFFFF"
+              ]
+            },
+            "allowedStyles": [
+              "dark",
+              "box"
+            ],
+            "blockedStyles": [
+              "light"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2625.0" height="3375.0" viewBox="0 0 2625.0 3375.0">
+<!-- Elmori Neon Line family | letterhead/front | glow=cyan | no text, no logo -->
+<defs>
+<radialGradient id="bgr" cx="1312" cy="1688" r="3038" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#121417"/><stop offset="0.6" stop-color="#07080A"/><stop offset="1" stop-color="#000"/></radialGradient>
+<filter id="wide" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="86.7"/></filter>
+<filter id="mid" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="17.8"/></filter>
+<clipPath id="bleed"><rect width="2625.0" height="3375.0"/></clipPath><linearGradient id="f0_0" gradientUnits="userSpaceOnUse" x1="-472.5" y1="0" x2="3097.5" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="m0_0"><rect x="-872.5" y="0" width="4370.0" height="3375.0" fill="url(#f0_0)"/></mask>
+</defs>
+<g clip-path="url(#bleed)"><rect id="background" width="2625.0" height="3375.0" fill="#FFFFFF"/><rect class="panel" x="-10.0" y="-10.0" width="2645.0" height="394.0" fill="url(#bgr)"/>
+<g id="graphic"><g mask="url(#m0_0)"><rect x="-472.5" y="317.7" width="3570.0" height="132.6" fill="#16E0F0" opacity="0.55" filter="url(#wide)"/><rect x="-472.5" y="363.6" width="3570.0" height="40.8" fill="#16E0F0" opacity="0.90" filter="url(#mid)"/><rect x="-472.5" y="378.4" width="3570.0" height="11.2" fill="#FFFFFF" opacity="0.95"/></g></g></g>
+</svg>

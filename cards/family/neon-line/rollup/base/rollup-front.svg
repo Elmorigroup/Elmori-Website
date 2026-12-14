@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3325.0" height="8025.0" viewBox="0 0 3325.0 8025.0">
+<!-- Elmori Neon Line family | rollup/front | glow=cyan | no text, no logo -->
+<defs>
+<radialGradient id="bgr" cx="1662" cy="4012" r="7222" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#121417"/><stop offset="0.6" stop-color="#07080A"/><stop offset="1" stop-color="#000"/></radialGradient>
+<filter id="wide" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="112.2"/></filter>
+<filter id="mid" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="23.1"/></filter>
+<clipPath id="bleed"><rect width="3325.0" height="8025.0"/></clipPath><linearGradient id="f0_0" gradientUnits="userSpaceOnUse" x1="0" y1="-1587.5" x2="0" y2="9612.5"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="m0_0"><rect x="0" y="-1987.5" width="3325.0" height="12000.0" fill="url(#f0_0)"/></mask><linearGradient id="f1_0" gradientUnits="userSpaceOnUse" x1="0" y1="-1587.5" x2="0" y2="9612.5"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="m1_0"><rect x="0" y="-1987.5" width="3325.0" height="12000.0" fill="url(#f1_0)"/></mask>
+</defs>
+<g clip-path="url(#bleed)"><rect id="background" width="3325.0" height="8025.0" fill="url(#bgr)"/>
+<g id="graphic"><g mask="url(#m0_0)"><rect x="124.7" y="-1587.5" width="171.6" height="11200.0" fill="#16E0F0" opacity="0.55" filter="url(#wide)"/><rect x="184.1" y="-1587.5" width="52.8" height="11200.0" fill="#16E0F0" opacity="0.90" filter="url(#mid)"/><rect x="203.2" y="-1587.5" width="14.5" height="11200.0" fill="#FFFFFF" opacity="0.95"/></g><g mask="url(#m1_0)"><rect x="3028.7" y="-1587.5" width="171.6" height="11200.0" fill="#16E0F0" opacity="0.55" filter="url(#wide)"/><rect x="3088.1" y="-1587.5" width="52.8" height="11200.0" fill="#16E0F0" opacity="0.90" filter="url(#mid)"/><rect x="3107.2" y="-1587.5" width="14.5" height="11200.0" fill="#FFFFFF" opacity="0.95"/></g></g></g>
+</svg>

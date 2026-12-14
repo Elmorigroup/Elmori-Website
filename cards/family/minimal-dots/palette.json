@@ -1,0 +1,14 @@
+{
+  "kind": "accent",
+  "label": "Dot / accent colour",
+  "default": "teal",
+  "presets": {
+    "teal": "#0E6F78",
+    "navy": "#1C3D6E",
+    "ruby": "#A3243B",
+    "bronze": "#7E5E22",
+    "emerald": "#1D6B45",
+    "charcoal": "#2F3237",
+    "violet": "#5B3E96"
+  }
+}

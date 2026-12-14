@@ -1,0 +1,223 @@
+{
+  "id": "elmori-ref03-minimal-dots-env10",
+  "name": "Minimal Dots · Envelope #10 (9.5 x 4.125 in)",
+  "family": "elmori-ref03-minimal-dots",
+  "linkedCard": "elmori-ref03-minimal-dots",
+  "note": "Front of envelope. Stamp area and postal barcode area are locked and must stay white; recipient block sits in the clear address area. Check Canada Post addressing guidelines and your envelope printer (many cannot print full bleed) before printing.",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 300 dpi"
+  },
+  "print": {
+    "trimIn": [
+      9.5,
+      4.125
+    ],
+    "dpi": 300,
+    "bleedIn": 0.125,
+    "safeIn": 0.25
+  },
+  "guides": {
+    "env10": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        2850.0,
+        1237.5
+      ],
+      "dpi": 300,
+      "bleed": [
+        -0.01316,
+        -0.0303,
+        1.02632,
+        1.06061
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.02632,
+        0.06061,
+        0.94737,
+        0.87879
+      ],
+      "safeMarginPx": {
+        "l": 75.0,
+        "t": 75.0,
+        "r": 75.0,
+        "b": 75.0
+      },
+      "bleedIn": 0.125,
+      "trimIn": [
+        9.5,
+        4.125
+      ],
+      "safeMarginIn": {
+        "l": 0.25,
+        "t": 0.25,
+        "r": 0.25,
+        "b": 0.25
+      }
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.1,
+        "max": 0.1,
+        "step": 0.05,
+        "meaning": "grow/shrink the dot cluster"
+      },
+      "rotate": {
+        "min": 0,
+        "max": 0,
+        "step": 0,
+        "meaning": "not used"
+      }
+    },
+    "default": {
+      "front": {
+        "clusters": [
+          [
+            [
+              0,
+              1
+            ],
+            0.28
+          ]
+        ],
+        "bar": [
+          -0.02,
+          0.032
+        ]
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "env10": {
+      "trimPx": [
+        2850.0,
+        1237.5
+      ],
+      "front": {
+        "base": "base/env10-front.png",
+        "baseSvg": "base/env10-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.05,
+              0.12,
+              0.09,
+              0.22
+            ],
+            "fit": "contain",
+            "sampleColor": "#0E6F78"
+          },
+          "returnAddr": {
+            "type": "paragraph",
+            "box": [
+              0.15,
+              0.12,
+              0.22,
+              0.24
+            ],
+            "align": "left",
+            "lineHeight": 1.35,
+            "field": "returnAddr",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              9,
+              7,
+              10
+            ],
+            "color": "#222222"
+          },
+          "recipient": {
+            "type": "paragraph",
+            "box": [
+              0.42,
+              0.42,
+              0.38,
+              0.3
+            ],
+            "align": "left",
+            "lineHeight": 1.35,
+            "field": "recipient",
+            "font": "Poppins-Regular",
+            "sizePt": [
+              12,
+              10,
+              13
+            ],
+            "color": "#222222"
+          },
+          "postage": {
+            "type": "reserved",
+            "box": [
+              0.76,
+              0.07,
+              0.205,
+              0.34
+            ],
+            "locked": true,
+            "mustBePlain": true,
+            "why": "stamp / postage indicia area"
+          },
+          "barcode": {
+            "type": "reserved",
+            "box": [
+              0.45,
+              0.79,
+              0.52,
+              0.14
+            ],
+            "locked": true,
+            "mustBePlain": true,
+            "why": "postal barcode clear zone"
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

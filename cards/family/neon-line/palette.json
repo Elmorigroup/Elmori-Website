@@ -1,0 +1,14 @@
+{
+  "kind": "glow",
+  "label": "Light colour",
+  "default": "cyan",
+  "presets": {
+    "cyan": "#16E0F0",
+    "magenta": "#FF3DBB",
+    "gold": "#FFC24A",
+    "lime": "#8CFF5A",
+    "blue": "#4D8BFF",
+    "red": "#FF4747",
+    "ice": "#DDEEFF"
+  }
+}

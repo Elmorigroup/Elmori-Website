@@ -3,10 +3,10 @@
     ["elmori-ref01-diagonal-gold-v0.2", "Black & Gold Diagonal", ""],
     ["sample-new-elmori-card-02", "Navy Chevron Gold", "navy"],
     ["sample-new-elmori-card-03", "Navy Geometric Gold", "navy-geometric"],
-    ["card-ref02-colour-wave", "Curved Colour Wave"],
+    ["card-ref02-colour-wave", "Curved Colour Wave", "colour-wave"],
     ["ref07-clear-frost-pvc", "Clear Frosted PVC"],
-    ["ref03-minimal-dots", "White Minimal Dots"],
-    ["ref09-neon-line", "Black Neon Glow"],
+    ["ref03-minimal-dots", "White Minimal Dots", "minimal-dots"],
+    ["ref09-neon-line", "Black Neon Glow", "neon-line"],
     ["ref04a-gold-lines", "Gold Lines"],
     ["ref04b-gold-frame", "Gold Frame"],
     ["ref04c-qr-hero", "QR Hero"],
@@ -113,8 +113,14 @@
       let palette, sources;
       if (wave) {
         const params = await fetch(base + "editor-params.json").then(r => r.json());
-        palette = params.background.wave.presets;
+        palette = { kind: "wave", ...params.background.wave };
         sources = await Promise.all(faces.map(side => fetch(base + side + "-" + layout + ".svg").then(r => r.text())));
+      }
+      const familyKey = designs[design][2];
+      if (tpl.linkedCard && ["colour-wave", "minimal-dots", "neon-line"].includes(familyKey)) {
+        palette = await fetch("cards/family/" + familyKey + "/palette.json").then(r => r.json());
+        sources = await Promise.all(faces.map(side =>
+          fetch(base + tpl.layouts[layout][side].baseSvg).then(r => r.text())));
       }
       const images = await Promise.all(faces.map(side => loadImage(base + (wave
         ? side + "-" + layout + ".svg"
@@ -331,54 +337,65 @@ ${familyLinks(design)}</div>
       draw();
     };
     q("#useQR").onchange = q("#style").onchange = () => show(faces.length - 1);
-    let waveColor = palette?.ruby[1];
+    let artworkColor, originalColor;
     if (palette) {
       const picker = q("#paper");
-      picker.value = waveColor;
+      const { presets, kind } = palette;
+      const original = presets[palette.default];
+      const primary = colors => kind === "wave" ? colors[1] : colors;
+      originalColor = primary(original);
+      picker.parentElement.firstChild.textContent = palette.label;
+      artworkColor = picker.value = originalColor.toLowerCase();
       const swatches = document.createElement("div");
       swatches.className = "bc-line bc-swatches";
       picker.parentElement.parentElement.before(swatches);
+      const originalImages = images;
       let revision = 0;
-      async function applyWave(colors) {
+      async function applyArtwork(colors) {
         const current = ++revision;
-        const next = await Promise.all(sources.map(svg => {
-          const art = svg.replace(/#5e0f1b|#9b1c2e|#b8384a/gi, hex => colors[palette.ruby.indexOf(hex.toLowerCase())]);
+        const next = colors === original ? originalImages : await Promise.all(sources.map(svg => {
+          const art = kind === "wave"
+            ? svg.replace(/#5e0f1b|#9b1c2e|#b8384a/gi, hex => colors[original.indexOf(hex.toLowerCase())])
+            : svg.replaceAll(originalColor, colors);
           return loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(art));
         }));
         if (current !== revision) return;
         images = next;
-        waveColor = picker.value = colors[1];
+        artworkColor = picker.value = primary(colors).toLowerCase();
         draw();
       }
-      for (const [label, colors] of Object.entries(palette)) {
+      for (const [label, colors] of Object.entries(presets)) {
         const button = document.createElement("button");
-        button.style.background = colors[1];
+        button.style.background = primary(colors);
         button.title = button.ariaLabel = label;
-        button.onclick = () => applyWave(colors);
+        button.onclick = () => applyArtwork(colors);
         swatches.append(button);
       }
       picker.oninput = () => {
         const hex = picker.value;
         const rgb = hex.slice(1).match(/../g).map(c => parseInt(c,16)/255);
         const [r,g,b] = rgb.map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
-        if (1.05 / (.2126*r + .7152*g + .0722*b + .05) < 4.5) {
-          picker.value = waveColor;
-          q("[role=status]").textContent = "Choose a darker wave colour for readable text.";
+        const luminance = .2126*r + .7152*g + .0722*b + .05;
+        const onBlack = kind === "glow";
+        if ((onBlack ? luminance / .05 : 1.05 / luminance) < 4.5) {
+          picker.value = artworkColor;
+          q("[role=status]").textContent = `Choose a ${onBlack ? "lighter" : "darker"} colour for readable text.`;
           return;
         }
+        if (kind !== "wave") return applyArtwork(hex);
         const lightness = (Math.max(...rgb)+Math.min(...rgb))/2;
         function shade(target) {
           const factor = Math.min(target,1-target) / (Math.min(lightness,1-lightness) || 1);
           return "#" + rgb.map(v => Math.round(255*(target+(v-lightness)*factor)).toString(16).padStart(2,"0")).join("");
         }
-        applyWave([shade(lightness*.6),hex,shade(lightness+.12)]);
+        applyArtwork([shade(lightness*.6),hex,shade(lightness+.12)]);
       };
       q("#resetColours").onclick = () => {
         ink = null;
-        applyWave(palette.ruby);
+        applyArtwork(original);
       };
     }
-    const color = z => z.linkTo === "wave" && waveColor ? waveColor : z.color;
+    const color = z => artworkColor && (z.linkTo === "wave" || z.color === originalColor) ? artworkColor : z.color;
     function draw() {
       if (pvc) ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.drawImage(images[face], 0, 0, cv.width, cv.height);

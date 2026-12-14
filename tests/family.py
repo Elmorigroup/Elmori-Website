@@ -11,7 +11,8 @@ with sync_playwright() as pw:
     page.on("response", lambda response: errors.append(response.url)
             if "/cards/" in response.url and response.status >= 400 else None)
     urls = []
-    for design in (0,1,2,11):
+    designs = (0, 1, 2, 3, 5, 6, 11)
+    for design in designs:
         if design == 0:
             page.goto("http://127.0.0.1:8030/index.html#business-cards")
         else:
@@ -26,7 +27,7 @@ with sync_playwright() as pw:
         "letterhead": [2625,3375], "env10": [2925,1313], "env9x12": [3675,2775],
         "post": [1080,1080], "story": [1080,1920],
     }
-    assert len(set(urls)) == 4 * len(sizes)
+    assert len(set(urls)) == len(designs) * len(sizes)
     for url in urls:
         key = url.split("family=")[1].split("#")[0]
         has_message = "-" in key
@@ -38,6 +39,24 @@ with sync_playwright() as pw:
         assert not errors,errors
         assert not status.inner_text(), (url,status.inner_text())
         assert preview.evaluate("c => [c.width,c.height]") == sizes[key]
+        for prefix, preset, expected, invalid in [
+            ("colour-wave", "navy", "#13294b", "#ffffff"),
+            ("minimal-dots", "navy", "#1c3d6e", "#ffffff"),
+            ("neon-line", "magenta", "#ff3dbb", "#000000"),
+        ]:
+            if f"?family={prefix}-" not in url:
+                continue
+            picker = page.locator("#paper")
+            initial = picker.input_value()
+            page.locator(f'.bc-swatches button[title="{preset}"]').click()
+            page.wait_for_function("v => document.querySelector('#paper').value === v", arg=expected)
+            assert not status.inner_text(), (url, status.inner_text())
+            picker.evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))}", invalid)
+            assert picker.input_value() == expected
+            assert "readable text" in status.inner_text()
+            page.click("#resetColours")
+            page.wait_for_function("v => document.querySelector('#paper').value === v", arg=initial)
+            assert not status.inner_text()
         if key == "flyer":
             label = "Message" if has_message else "Call to action"
             assert page.get_by_label(label, exact=True).input_value() == "Sample " + label.lower()
