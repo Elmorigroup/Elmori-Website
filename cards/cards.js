@@ -4,7 +4,7 @@
     ["sample-new-elmori-card-02", "Navy Chevron Gold", "navy"],
     ["sample-new-elmori-card-03", "Navy Geometric Gold", "navy-geometric"],
     ["card-ref02-colour-wave", "Curved Colour Wave", "colour-wave"],
-    ["ref07-clear-frost-pvc", "Clear Frosted PVC", null, "minimal-dots"],
+    ["ref07-clear-frost-pvc", "Clear Frosted PVC", "clear-frost"],
     ["ref03-minimal-dots", "White Minimal Dots", "minimal-dots"],
     ["ref09-neon-line", "Black Neon Glow", "neon-line"],
     ["ref04a-gold-lines", "Gold Lines", "gold-lines"],
@@ -20,11 +20,8 @@
     post: "Social post", story: "Social story",
   };
   function familyLinks(index, compact = false) {
-    const [, name, matching, related] = designs[index];
-    const key = matching ?? related;
-    const label = related
-      ? "Related family · " + designs.find(([, , id]) => id === related)[1]
-      : compact ? "Matching templates" : "Match " + name;
+    const [, name, key] = designs[index];
+    const label = compact ? "Matching templates" : "Match " + name;
     const prefix = key ? key + "-" : "";
     const links = Object.entries(family).map(([key, label]) =>
       `<a href="?family=${prefix}${key}#business-cards">${label}</a>`);
@@ -120,7 +117,7 @@
         sources = await Promise.all(faces.map(side => fetch(base + side + "-" + layout + ".svg").then(r => r.text())));
       }
       const familyKey = designs[design][2];
-      if (tpl.linkedCard && ["colour-wave", "minimal-dots", "neon-line"].includes(familyKey)) {
+      if (tpl.linkedCard && ["clear-frost", "colour-wave", "minimal-dots", "neon-line"].includes(familyKey)) {
         palette = await fetch("cards/family/" + familyKey + "/palette.json").then(r => r.json());
         sources = await Promise.all(faces.map(side =>
           fetch(base + tpl.layouts[layout][side].baseSvg).then(r => r.text())));
@@ -205,7 +202,7 @@
       for (const k of details) values[k] = "Sample " + labels[k].toLowerCase();
       if (zones.contacts) Object.assign(values, {phone:"",email:"sample@example.com",website:"example.com"});
     }
-    if (pvc) values.monogram = "";
+    if (zones.monogram) values.monogram = "";
     const contacts = tpl.fields.contacts,
       keys = [...contacts.order, ...contacts.addable];
     root.innerHTML = `<button id="allCards">← All business cards</button><h1>${name}</h1>
@@ -341,7 +338,52 @@ ${familyLinks(design)}</div>
     };
     q("#useQR").onchange = q("#style").onchange = () => show(faces.length - 1);
     let artworkColor, originalColor;
-    if (palette) {
+    if (palette?.kind === "frost") {
+      const originalImages = images;
+      const inkLabel = q("#ink").parentElement;
+      inkLabel.hidden = true;
+      const controls = [palette.frost, palette.accent].map(group => {
+        const label = document.createElement("label");
+        label.textContent = group.label;
+        const select = document.createElement("select");
+        for (const name of Object.keys(group.presets)) select.add(new Option(name, name));
+        select.value = group.default;
+        label.append(select);
+        inkLabel.before(label);
+        return select;
+      });
+      const [tone, accent] = controls;
+      let revision = 0;
+      async function updateFrost() {
+        const current = ++revision;
+        const { frost, accent: metal } = palette;
+        const defaults = tone.value === frost.default && accent.value === metal.default;
+        const replacements = new Map();
+        for (const [group, control] of [[frost, tone], [metal, accent]]) {
+          group.presets[group.default].forEach((hex, i) =>
+            replacements.set(hex, group.presets[control.value][i]));
+        }
+        // Stationery uses the pane gradient on white paper.
+        if (tone.value !== frost.default) {
+          const [start, end] = frost.presets[tone.value];
+          replacements.set("#EEF1F5", start);
+          replacements.set("#DFE4EA", end);
+        }
+        const next = defaults ? originalImages : await Promise.all(sources.map(svg => {
+          const art = svg.replace(/#[0-9a-f]{6}/gi, hex => replacements.get(hex) ?? hex);
+          return loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(art));
+        }));
+        if (current !== revision) return;
+        images = next;
+        draw();
+      }
+      tone.onchange = accent.onchange = updateFrost;
+      q("#resetColours").onclick = () => {
+        tone.value = palette.frost.default;
+        accent.value = palette.accent.default;
+        updateFrost();
+      };
+    } else if (palette) {
       const picker = q("#paper");
       const { presets, kind } = palette;
       const original = presets[palette.default];
@@ -540,7 +582,7 @@ ${familyLinks(design)}</div>
           if (q("#useQR").checked)
             paintQR(ctx, b, B, values, q("#style"), notes, paper && design < 4 ? null : z.allowedStyles);
         } else if (k === "monogram") {
-          text(k, z, b, values.monogram || values.company.trim().charAt(0));
+          text(k, z, b, values.monogram || (values.company ?? values.returnAddr ?? "").trim().charAt(0));
         } else text(k, z, b);
       }
       q("#style").disabled = !boxes[face].qr || !q("#useQR").checked;

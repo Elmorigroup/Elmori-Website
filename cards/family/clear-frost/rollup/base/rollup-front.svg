@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3325.0" height="8025.0" viewBox="0 0 3325.0 8025.0">
+<!-- Elmori Clear Frost family | rollup/front | print version of the clear PVC card | no text, no logo -->
+<defs>
+<linearGradient id="base" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="3325" y2="8025"><stop offset="0" stop-color="#F4F6F9"/><stop offset="1" stop-color="#E6EAEF"/></linearGradient>
+<linearGradient id="pane" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="3325" y2="8025"><stop offset="0" stop-color="#EEF1F5"/><stop offset="1" stop-color="#DFE4EA"/></linearGradient>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="3325" y2="8025"><stop offset="0.000" stop-color="#6b4c18" stop-opacity="1.0"/><stop offset="0.083" stop-color="#a07a2c" stop-opacity="1.0"/><stop offset="0.167" stop-color="#d8b25a" stop-opacity="1.0"/><stop offset="0.250" stop-color="#fff0b8" stop-opacity="1.0"/><stop offset="0.333" stop-color="#f0cf7c" stop-opacity="1.0"/><stop offset="0.417" stop-color="#b98d34" stop-opacity="1.0"/><stop offset="0.500" stop-color="#6e5019" stop-opacity="1.0"/><stop offset="0.583" stop-color="#b98d34" stop-opacity="1.0"/><stop offset="0.667" stop-color="#f0cf7c" stop-opacity="1.0"/><stop offset="0.750" stop-color="#fff0b8" stop-opacity="1.0"/><stop offset="0.833" stop-color="#d8b25a" stop-opacity="1.0"/><stop offset="0.917" stop-color="#a07a2c" stop-opacity="1.0"/><stop offset="1.000" stop-color="#6b4c18" stop-opacity="1.0"/></linearGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.164" numOctaves="2" seed="7"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.10 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="44.0"/></filter>
+<clipPath id="bleed"><rect width="3325.0" height="8025.0"/></clipPath>
+</defs>
+<g clip-path="url(#bleed)"><rect id="background" width="3325.0" height="8025.0" fill="url(#base)"/>
+<g id="graphic"><polygon points="-34050.0,3692.5 34050.0,3692.5 34050.0,34050.0 -34050.0,34050.0" fill="#9AA4B2" opacity="0.18" filter="url(#soft)"/><polygon class="frost-panel" points="-34050.0,3692.5 34050.0,3692.5 34050.0,34050.0 -34050.0,34050.0" fill="#FFFFFF" fill-opacity="0.72"/><polygon points="-34050.0,3692.5 34050.0,3692.5 34050.0,34050.0 -34050.0,34050.0" fill="#fff" filter="url(#grain)"/><rect x="-34050.0" y="3687.6" width="68100.0" height="9.9" fill="url(#metal)"/></g></g>
+</svg>

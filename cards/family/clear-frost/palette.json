@@ -1,0 +1,55 @@
+{
+  "kind": "frost",
+  "frost": {
+    "label": "Frost tone",
+    "presets": {
+      "cool": [
+        "#F4F6F9",
+        "#E6EAEF"
+      ],
+      "warm": [
+        "#F8F5EF",
+        "#ECE6DA"
+      ],
+      "ice": [
+        "#F1F7FA",
+        "#E0ECF2"
+      ]
+    },
+    "default": "cool",
+    "rule": "text stays dark (#111) on every frost tone"
+  },
+  "accent": {
+    "label": "Accent rule",
+    "presets": {
+      "gold": [
+        "#6b4c18",
+        "#a07a2c",
+        "#d8b25a",
+        "#fff0b8",
+        "#f0cf7c",
+        "#b98d34",
+        "#6e5019"
+      ],
+      "silver": [
+        "#4a4d52",
+        "#8b9096",
+        "#c9ced4",
+        "#ffffff",
+        "#dde1e6",
+        "#9aa0a7",
+        "#4c4f54"
+      ],
+      "rose": [
+        "#6e3b2e",
+        "#a8685a",
+        "#d9a08f",
+        "#ffe3d8",
+        "#ecb9a8",
+        "#b4766a",
+        "#6f3d31"
+      ]
+    },
+    "default": "gold"
+  }
+}

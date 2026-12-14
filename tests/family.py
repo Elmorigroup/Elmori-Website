@@ -18,21 +18,21 @@ with sync_playwright() as pw:
         else:
             page.click("#allCards")
         tile = page.locator("#business-cards .bc-tile").nth(design)
+        name = tile.locator("strong").inner_text()
         gallery_urls = tile.locator("details a").evaluate_all("ls=>ls.map(a=>a.href)")
         tile.locator("[data-design]").first.click()
         links = page.locator("#business-cards aside a")
         links.first.wait_for()
         assert links.count() == 8
         assert gallery_urls == links.evaluate_all("links=>links.map(a=>a.href)")
-        if design == 4:
-            assert page.locator("#business-cards aside strong").inner_text() == "Related family · White Minimal Dots"
+        assert page.locator("#business-cards aside strong").inner_text() == "Match " + name
         urls.extend(gallery_urls)
     sizes = {
         "flyer": [1725,2625], "folder": [2775,3675], "rollup": [3325,8025],
         "letterhead": [2625,3375], "env10": [2925,1313], "env9x12": [3675,2775],
         "post": [1080,1080], "story": [1080,1920],
     }
-    assert len(set(urls)) == 11 * len(sizes)
+    assert len(set(urls)) == len(designs) * len(sizes)
     for url in dict.fromkeys(urls):
         key = url.split("family=")[1].split("#")[0]
         has_message = "-" in key
@@ -44,6 +44,28 @@ with sync_playwright() as pw:
         assert not errors,errors
         assert not status.inner_text(), (url,status.inner_text())
         assert preview.evaluate("c => [c.width,c.height]") == sizes[key]
+        if "?family=clear-frost-" in url:
+            assert page.locator("#ink").is_hidden()
+            fields = page.locator("#details input, #details textarea")
+            assert fields.evaluate_all("els => els.every(e => !/[0-9%$]|offer|discount/i.test(e.value))")
+            if key == "post":
+                tone = page.get_by_label("Frost tone")
+                accent = page.get_by_label("Accent rule")
+                # Sample the background and metallic rule away from editable text.
+                pixel = """y => Array.from(document.querySelector('#business-cards canvas')
+                    .getContext('2d').getImageData(20, y, 1, 1).data).join()"""
+                cool = page.evaluate(pixel, 20)
+                gold = page.evaluate(pixel, 669)
+                tone.select_option("warm")
+                page.wait_for_function(f"v => ({pixel})(20) !== v", arg=cool)
+                warm = page.evaluate(pixel, 20)
+                rule = page.evaluate(pixel, 669)
+                accent.select_option("silver")
+                page.wait_for_function(f"v => ({pixel})(669) !== v", arg=rule)
+                assert page.evaluate(pixel, 20) == warm
+                page.click("#resetColours")
+                assert (tone.input_value(), accent.input_value()) == ("cool", "gold")
+                assert (page.evaluate(pixel, 20), page.evaluate(pixel, 669)) == (cool, gold)
         for prefix, preset, expected, invalid in [
             ("colour-wave", "navy", "#13294b", "#ffffff"),
             ("minimal-dots", "navy", "#1c3d6e", "#ffffff"),
@@ -88,7 +110,7 @@ with sync_playwright() as pw:
                     assert "Add contact details" in status.inner_text()
                     sender.fill("Sample return address")
                     assert not status.inner_text()
-        field = page.locator("#details input, #details textarea").first
+        field = page.locator("#details input:not([maxlength='1']), #details textarea").first
         assert field.input_value().startswith("Sample")
         field.fill("Sample")
         assert not errors,errors

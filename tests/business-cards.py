@@ -19,13 +19,12 @@ with sync_playwright() as playwright:
         return page.eval_on_selector_all("#style option", "os=>os.map(o=>!o.disabled)")
 
     for design, prefix in enumerate([
-        "", "navy-", "navy-geometric-", "colour-wave-", "minimal-dots-",
+        "", "navy-", "navy-geometric-", "colour-wave-", "clear-frost-",
         "minimal-dots-", "neon-line-", "gold-lines-", "gold-frame-",
         "qr-hero-", "navy-split-", "blue-wave-",
     ]):
         menu = tiles.nth(design).locator("details")
-        if design == 4:
-            assert menu.locator("summary").inner_text() == "Related family · White Minimal Dots"
+        assert menu.locator("summary").inner_text() == "Matching templates"
         menu.locator("summary").click()
         links = menu.locator("a")
         assert links.count() == 8
