@@ -11,17 +11,17 @@ with sync_playwright() as playwright:
     page.goto("http://127.0.0.1:8030/index.html", wait_until="domcontentloaded")
     page.locator("[data-product=cards]").first.click()
     tiles = page.locator("#business-cards .bc-tile")
-    assert tiles.count() == 3
+    assert tiles.count() == 4
     status = page.locator("#business-cards [role=status]")
     preview = page.locator("#business-cards canvas")
 
     def styles():
         return page.eval_on_selector_all("#style option", "os=>os.map(o=>!o.disabled)")
 
-    for i in range(6):
+    for i in [0,1,2,3,6,7,4,5]:
         tiles.nth(i // 2).locator("a").nth(1 + i % 2).click()
         page.check("#useQR")
-        assert styles() == [i < 2, i >= 2, True], styles()
+        assert styles() == [i < 2 or i >= 6, 2 <= i < 6, True], styles()
         assert not status.inner_text(), status.inner_text()
         assert preview.evaluate("c=>[c.width,c.height]") == ([675,1125] if i%2 else [1125,675])
         for width in [1440, 390, 320, 820, 1280]:
@@ -33,12 +33,37 @@ with sync_playwright() as playwright:
                     && ['main', '#sound-toggle'].every(selector =>
                         document.querySelector(selector).getBoundingClientRect().bottom <= top);
             }""")
+        if i >= 6:
+            swatches = page.locator(".bc-swatches button")
+            assert swatches.count() == 7
+            for j in range(7):
+                swatch = swatches.nth(j)
+                expected = swatch.evaluate("""b => {
+                    const ctx = document.createElement('canvas').getContext('2d')
+                    ctx.fillStyle = b.style.background
+                    return ctx.fillStyle
+                }""")
+                swatch.click()
+                page.wait_for_function("hex => document.querySelector('#paper').value === hex", arg=expected)
+                assert not status.inner_text()
+            before_colour = preview.evaluate("c => c.toDataURL()")
+            page.eval_on_selector("#paper", "e=>{e.value='#192344';e.dispatchEvent(new Event('input'))}")
+            page.wait_for_function("before => document.querySelector('#business-cards canvas').toDataURL() !== before", arg=before_colour)
+            page.eval_on_selector("#paper", "e=>{e.value='#ffffff';e.dispatchEvent(new Event('input'))}")
+            assert "darker" in status.inner_text()
+            page.click("#resetColours")
+            page.wait_for_function("() => document.querySelector('#paper').value === '#9b1c2e'")
+            for key in ["phone2","email2"]:
+                page.select_option("#add", key)
+                page.get_by_label("Second "+key[:-1], exact=True).fill("Sample")
+            assert page.is_disabled("#add")
+            assert styles()[2]
         page.click("#front")
         assert not status.inner_text(), status.inner_text()
         page.click("#back")
         assert page.get_by_label("Phone", exact=True).input_value() == ""
         assert page.get_by_text("Sample text", exact=False).first.is_visible()
-        if i < 5:
+        if i != 5:
             page.click("#allCards")
         print("Layout", i+1, "passed")
 

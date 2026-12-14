@@ -3,7 +3,15 @@
     ["elmori-ref01-diagonal-gold-v0.2", "Black & Gold Diagonal"],
     ["sample-new-elmori-card-02", "Navy Chevron Gold"],
     ["sample-new-elmori-card-03", "Navy Geometric Gold"],
+    ["card-ref02-colour-wave", "Curved Colour Wave"],
   ];
+  const family = {
+    flyer: "Flyer", folder: "Folder", rollup: "Roll-up",
+    letterhead: "Letterhead", envelope: "Envelope",
+    post: "Social post", story: "Social story",
+  };
+  const familyLinks = `<aside><strong>Match Black & Gold Diagonal</strong><div class="bc-line">${Object.entries(family)
+    .map(([key,label]) => `<a href="?family=${key}#business-cards">${label}</a>`).join("")}</div></aside>`;
   const root = document.querySelector("#business-cards");
   const choices = ["horizontal", "vertical"];
   window.cardTiles = () =>
@@ -44,11 +52,24 @@
       document.head.append(s);
     });
   }
-  document.addEventListener("click", async (e) => {
+  document.addEventListener("click", (e) => {
     const link = e.target.closest("[data-design]");
     if (!link) return;
-    const [folder, name] = designs[link.dataset.design],
-      base = "cards/" + folder + "/";
+    const [folder, name] = designs[link.dataset.design];
+    openTemplate(folder, name, link.dataset.layout);
+  });
+  const product = new URLSearchParams(location.search).get("family");
+  if (Object.hasOwn(family, product))
+    openTemplate("family/" + product, family[product], product);
+
+  async function loadImage(src) {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    return img;
+  }
+  async function openTemplate(folder, name, layout) {
+    const base = "cards/" + folder + "/";
     root.textContent = "Loading " + name + "…";
     root.scrollIntoView();
     try {
@@ -63,24 +84,27 @@
           "Poppins-Medium",
         ].map((f) => document.fonts.load("36px " + f)),
       ]);
-      const [tpl, , ...images] = await Promise.all([
-        fetch(base + "template.json").then((r) => r.json()),
-        libraries,
-        ...["front", "back"].map(async (side) => {
-          const img = new Image();
-          img.src = base + side + "-" + link.dataset.layout + ".png";
-          await img.decode();
-          return img;
-        }),
-      ]);
-      editor(tpl, name, link.dataset.layout, images);
+      const [tpl] = await Promise.all([fetch(base + "template.json").then(r => r.json()), libraries]);
+      const faces = ElmoriEditorCore.sidesOf(tpl, layout);
+      const wave = folder === designs[3][0];
+      let palette, sources;
+      if (wave) {
+        const params = await fetch(base + "editor-params.json").then(r => r.json());
+        palette = params.background.wave.presets;
+        sources = await Promise.all(faces.map(side => fetch(base + side + "-" + layout + ".svg").then(r => r.text())));
+      }
+      const images = await Promise.all(faces.map(side => loadImage(base + (wave
+        ? side + "-" + layout + ".svg"
+        : tpl.linkedCard ? tpl.layouts[layout][side].base : side + "-" + layout + ".png"))));
+      editor(tpl, name, layout, images, palette, sources);
     } catch (err) {
       console.error(err);
       libraries = null;
+      if (location.search.includes("family=")) history.replaceState(null, "", location.pathname + "#business-cards");
       gallery();
       root.prepend("Unable to open this design. Please try again.");
     }
-  });
+  }
   const symbols = {
     phone: "M-6 -5 L-3 -6 L-1 -2 L-3 -1 Q-2 2 1 3 L2 1 L6 3 L5 6 Q-5 5 -6 -5 Z",
     mail: "M-6 -4 H6 V4 H-6 Z M-6 -4 L0 1 L6 -4",
@@ -89,6 +113,10 @@
     camera: "M-6 -5 H6 V5 H-6 Z M-3 0 A3 3 0 1 0 3 0 A3 3 0 1 0 -3 0",
   };
   const labels = {
+    headline: "Headline", subhead: "Subheading", offer: "Call to action",
+    body: "Body", services: "Services", letter: "Letter", footer: "Footer",
+    handle: "Social handle", cta: "Call to action",
+    returnAddr: "Return address", recipient: "Recipient",
     company: "Company",
     tagline: "Tagline",
     name: "Name",
@@ -102,14 +130,18 @@
     instagram: "Instagram",
     fax: "Fax",
   };
-  function editor(tpl, name, layout, images) {
+  function editor(tpl, name, layout, images, palette, sources) {
     const core = ElmoriEditorCore,
       L = tpl.layouts[layout],
       [W, H] = L.trimPx,
       B = tpl.print.bleedIn * tpl.print.dpi,
       S = tpl.print.safeIn * tpl.print.dpi;
-    const safe = [S, S, W - 2 * S, H - 2 * S];
-    const faces = ["front", "back"];
+    const margins = tpl.guides[layout].safeMarginPx;
+    const safe = margins ? [margins.l, margins.t, W-margins.l-margins.r, H-margins.t-margins.b] : [S,S,W-2*S,H-2*S];
+    const faces = core.sidesOf(tpl, layout);
+    const zones = Object.assign({}, ...faces.map(side => L[side].zones));
+    const details = Object.keys(zones).filter(k => ["paragraph","text"].includes(zones[k].type));
+    const dimensions = tpl.print.trimIn ? tpl.print.trimIn.join(" × ") + " in" : W + " × " + H + " px";
     const boxes = faces.map((side) =>
       Object.fromEntries(
         Object.entries(
@@ -124,35 +156,31 @@
       ),
     );
     const values = {
-      company: "Studio North",
+      company: "Sample Studio",
       tagline: "Design & Print",
-      name: "Alex Morgan",
+      name: "Sample Name",
       title: "Creative Director",
       phone: "",
-      email: "alex@example.ca",
-      website: "example.ca",
+      email: "sample@example.com",
+      website: "example.com",
     };
+    if (tpl.linkedCard) {
+      for (const k of Object.keys(values)) delete values[k];
+      for (const k of details) values[k] = "Sample " + labels[k].toLowerCase();
+      if (zones.contacts) Object.assign(values, {phone:"",email:"sample@example.com",website:"example.com"});
+    }
     const contacts = tpl.fields.contacts,
       keys = [...contacts.order, ...contacts.addable];
     root.innerHTML = `<button id="allCards">← All business cards</button><h1>${name}</h1>
 <div class="bc-work"><div class="bc-proof">
-<div class="bc-line"><button id="front">Front</button><button id="back">Back</button><span>${layout} · ${W / 300} × ${H / 300} in</span></div>
-<canvas aria-label="Business card preview" width="${W + 2 * B}" height="${H + 2 * B}" class="${layout === "vertical" ? "portrait" : ""}"></canvas>
+<div class="bc-line"><button id="front">Front</button><button id="back">Back</button><span>${dimensions}</span></div>
+<canvas aria-label="Template preview" width="${Math.round(W + 2 * B)}" height="${Math.round(H + 2 * B)}" class="${H > W ? "portrait" : ""}"></canvas>
 <label><input type="checkbox" id="guides" checked> Print guides</label>
-<small>Pink bleed · Blue trim · Green safe area (5.08 mm)</small>
+<small>${B ? "Pink bleed · " : ""}Blue trim · Green safe area${tpl.linkedCard ? "" : " (5.08 mm)"}</small>
 <p>Sample text — replace it with your own details.</p>
-<p>Drag text, contact details or the QR code to position them.</p>
+<p>Drag elements within the green safe area to position them.</p>
 <div role="status"></div>
-<aside><strong>Match this design · Coming soon</strong><div class="bc-line">${Object.entries(
-      tpl.familyLinks.brandSet,
-    )
-      .map(
-        ([key, item], i) =>
-          `<a href="templates.html?design=${item.templateId}">${["Flyer", "Folder", "Roll-up", "Stationery", "Social media"][i]}</a>`,
-      )
-      .join(
-        "",
-      )}</div><small>Placeholder links open the template gallery.</small></aside></div>
+${tpl.linkedCard || name === designs[0][1] ? familyLinks : ""}</div>
 <div class="bc-form"><strong>Your details</strong><div id="details"></div><label>Front logo (optional)<input id="logo" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="clearLogo">Remove logo</button><div id="rows"></div>
 <select aria-label="Add contact" id="add"></select>
 <div class="bc-line"><label>Font<select id="family"><option value="">Template</option><option>Arial</option><option>Georgia</option><option>Courier New</option><option>Verdana</option></select></label>
@@ -160,18 +188,25 @@
 <small>Text scales down to fit its print area.</small>
 <div class="bc-line"><label>Text colour<input type="color" id="ink" value="#ffffff"></label><label>Background<input type="color" id="paper" value="#14233b"></label></div>
 <button id="resetColours">Restore artwork colours</button>
-<label><input type="checkbox" id="useQR"> Include contact QR on back</label>
+<label><input type="checkbox" id="useQR"> Include QR code</label>
 <select aria-label="QR style" id="style" disabled><option>Dark · no box</option><option>White · no box</option><option>White box with margin</option></select>
 <small>Unavailable styles failed the contrast or scan check.</small></div></div>`;
     const q = (s) => root.querySelector(s),
       cv = q("canvas"),
       ctx = cv.getContext("2d", { willReadFrequently: true });
-    let face = 1,
+    q("#back").hidden = !L.back;
+    q("#rows").hidden = q("#add").hidden = !zones.contacts;
+    q("#style").nextElementSibling.hidden = q("#style").hidden = q("#useQR").parentElement.hidden = !zones.qr;
+    if (tpl.linkedCard) {
+      q("#paper").parentElement.hidden = true;
+    }
+    let face = faces.length - 1,
       paper,
       ink,
       drag,
       logo;
     q("#allCards").onclick = () => {
+      if (location.search.includes("family=")) history.replaceState(null, "", location.pathname + "#business-cards");
       gallery();
       root.scrollIntoView();
     };
@@ -193,19 +228,20 @@
     function field(k) {
       const label = document.createElement("label");
       label.textContent = labels[k];
-      const input = document.createElement("input");
+      const input = document.createElement(zones[k]?.type === "paragraph" ? "textarea" : "input");
+      const side = faces.findIndex(s => L[s].zones[k] || (keys.includes(k) && L[s].zones.contacts));
       input.value = values[k];
       if (k === "phone") input.placeholder = "Your phone number";
       input.maxLength = 150;
       input.oninput = () => {
         values[k] = input.value;
-        show(["company", "tagline"].includes(k) ? 0 : 1);
+        show(side);
       };
-      input.onfocus = () => show(["company", "tagline"].includes(k) ? 0 : 1);
+      input.onfocus = () => show(side);
       label.append(input);
       return label;
     }
-    for (const k of ["name", "title", "company", "tagline"])
+    for (const k of details)
       q("#details").append(field(k));
     const active = () => keys.filter((k) => k in values);
     function rows() {
@@ -219,7 +255,7 @@
         remove.onclick = () => {
           delete values[k];
           rows();
-          show(1);
+          show(faces.length - 1);
         };
         row.append(field(k), remove);
         q("#rows").append(row);
@@ -231,14 +267,14 @@
           .filter((k) => !(k in values))
           .map((k) => new Option(labels[k], k)),
       );
-      add.disabled = active().length >= L.back.zones.contacts.maxRows;
+      add.disabled = active().length >= zones.contacts.maxRows;
       add.onchange = () => {
         values[add.value] = "";
         rows();
-        show(1);
+        show(faces.length - 1);
       };
     }
-    rows();
+    if (zones.contacts) rows();
     function show(i) {
       face = i;
       faces.forEach((s, j) => q("#" + s).setAttribute("aria-pressed", i === j));
@@ -259,7 +295,55 @@
       paper = ink = null;
       draw();
     };
-    q("#useQR").onchange = q("#style").onchange = () => show(1);
+    q("#useQR").onchange = q("#style").onchange = () => show(faces.length - 1);
+    let waveColor = palette?.ruby[1];
+    if (palette) {
+      const picker = q("#paper");
+      picker.value = waveColor;
+      const swatches = document.createElement("div");
+      swatches.className = "bc-line bc-swatches";
+      picker.parentElement.parentElement.before(swatches);
+      let revision = 0;
+      async function applyWave(colors) {
+        const current = ++revision;
+        const next = await Promise.all(sources.map(svg => {
+          const art = svg.replace(/#5e0f1b|#9b1c2e|#b8384a/gi, hex => colors[palette.ruby.indexOf(hex.toLowerCase())]);
+          return loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(art));
+        }));
+        if (current !== revision) return;
+        images = next;
+        waveColor = picker.value = colors[1];
+        draw();
+      }
+      for (const [label, colors] of Object.entries(palette)) {
+        const button = document.createElement("button");
+        button.style.background = colors[1];
+        button.title = button.ariaLabel = label;
+        button.onclick = () => applyWave(colors);
+        swatches.append(button);
+      }
+      picker.oninput = () => {
+        const hex = picker.value;
+        const rgb = hex.slice(1).match(/../g).map(c => parseInt(c,16)/255);
+        const [r,g,b] = rgb.map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+        if (1.05 / (.2126*r + .7152*g + .0722*b + .05) < 4.5) {
+          picker.value = waveColor;
+          q("[role=status]").textContent = "Choose a darker wave colour for readable text.";
+          return;
+        }
+        const lightness = (Math.max(...rgb)+Math.min(...rgb))/2;
+        function shade(target) {
+          const factor = Math.min(target,1-target) / (Math.min(lightness,1-lightness) || 1);
+          return "#" + rgb.map(v => Math.round(255*(target+(v-lightness)*factor)).toString(16).padStart(2,"0")).join("");
+        }
+        applyWave([shade(lightness*.6),hex,shade(lightness+.12)]);
+      };
+      q("#resetColours").onclick = () => {
+        ink = null;
+        applyWave(palette.ruby);
+      };
+    }
+    const color = z => z.linkTo === "wave" && waveColor ? waveColor : z.color;
     function draw() {
       ctx.drawImage(images[face], 0, 0, cv.width, cv.height);
       if (paper) {
@@ -283,11 +367,11 @@
       ctx.save();
       ctx.translate(B, B);
       const notes = [];
-      function text(k, z, [x, y, w, h]) {
+      function text(k, z, [x, y, w, h], value = values[k]) {
         const str =
           z.case === "upper"
-            ? values[k].trim().toUpperCase()
-            : values[k].trim();
+            ? value.trim().toUpperCase()
+            : value.trim();
         if (!str) return;
         const scale =
           Math.min(160, Math.max(50, +q("#size").value || 100)) / 100;
@@ -301,15 +385,34 @@
             (q("#family").value && ["company", "name"].includes(k)
               ? "bold "
               : "") +
-            (pt * 300) / 72 +
+            (pt * tpl.print.dpi) / 72 +
             'px "' +
             font +
             '"';
+          if (z.type === "paragraph") {
+            const lines = [];
+            for (const row of str.split("\n")) {
+              let line = "";
+              for (const word of row.split(/\s+/)) {
+                const next = line ? line + " " + word : word;
+                if (line && ctx.measureText(next).width > w - 4) {
+                  lines.push(line);
+                  line = word;
+                } else line = next;
+              }
+              lines.push(line);
+            }
+            const lineHeight = pt * tpl.print.dpi / 72 * (z.lineHeight || 1.4);
+            if (lines.length * lineHeight <= h && lines.every(line => ctx.measureText(line).width <= w-4)) {
+              lines.forEach((line,i) => text(k, {...z,type:"text",sizePt:[pt,pt,pt]}, [x,y+i*lineHeight,w,lineHeight], line));
+              return;
+            }
+          }
           const m = ctx.measureText(str),
             width = m.actualBoundingBoxLeft + m.actualBoundingBoxRight,
             height = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-          if (width <= w - 2 && height <= h - 2) {
-            ctx.fillStyle = ink || z.color;
+          if (z.type !== "paragraph" && width <= w - 2 && height <= h - 2) {
+            ctx.fillStyle = ink || color(z);
             const offset =
               z.align === "right"
                 ? w - width - 1
@@ -333,7 +436,12 @@
       for (const [k, b] of Object.entries(boxes[face])) {
         const z = L[faces[face]].zones[k],
           [x, y, w, h] = b;
-        if (k === "logo") {
+        if (z.type === "reserved") {
+          if (q("#guides").checked) {
+            ctx.strokeStyle = "#888";
+            ctx.strokeRect(...b);
+          }
+        } else if (k === "logo") {
           if (logo) {
             const scale = Math.min(w / logo.width, h / logo.height),
               dw = logo.width * scale,
@@ -354,7 +462,7 @@
                 y + (i + 0.5) * rh,
               );
               ctx.scale(diameter / 24, diameter / 24);
-              ctx.strokeStyle = z.icon.color;
+              ctx.strokeStyle = color(z.icon);
               ctx.lineWidth = 1.35;
               ctx.beginPath();
               ctx.arc(0, 0, 11, 0, 2 * Math.PI);
@@ -370,14 +478,14 @@
             ]);
           });
         } else if (k === "divider") {
-          ctx.fillStyle = z.color || "#d5ae62";
+          ctx.fillStyle = color(z) || "#d5ae62";
           ctx.fillRect(...b);
         } else if (k === "qr") {
           if (q("#useQR").checked)
             paintQR(ctx, b, B, values, q("#style"), notes);
         } else text(k, z, b);
       }
-      q("#style").disabled = !face || !q("#useQR").checked;
+      q("#style").disabled = !boxes[face].qr || !q("#useQR").checked;
       if (q("#guides").checked) {
         ctx.lineWidth = 2;
         for (const [colour, rect] of [
@@ -403,6 +511,7 @@
     cv.onpointerdown = (e) => {
       const [x, y] = point(e);
       for (const [id, [a, b, w, h]] of Object.entries(boxes[face])) {
+        if (L[faces[face]].zones[id].locked) continue;
         if (id === "logo" && !logo) continue;
         if (id === "qr" && !q("#useQR").checked) continue;
         if (x >= a && x <= a + w && y >= b && y <= b + h) {
@@ -426,7 +535,7 @@
       draw();
     };
     cv.onlostpointercapture = () => (drag = null);
-    show(1);
+    show(tpl.linkedCard ? 0 : faces.length - 1);
   }
   // Validate each candidate on the actual artwork, including the quiet zone.
   function paintQR(ctx, [x, y, w], bleed, values, select, notes) {
@@ -442,6 +551,7 @@
       website: "URL",
       address: "ADR",
       instagram: "NOTE",
+      handle: "NOTE",
       fax: "TEL-AV",
     };
     const payload =

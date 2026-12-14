@@ -1,0 +1,318 @@
+{
+  "id": "elmori-ref01-diagonal-gold-flyer",
+  "name": "Diagonal Gold · Flyer 5.5 x 8.5 in",
+  "family": "elmori-ref01-diagonal-gold",
+  "linkedCard": "elmori-ref01-diagonal-gold",
+  "version": "0.1-review",
+  "status": "awaiting-arash-approval",
+  "units": {
+    "zoneBox": "[x,y,w,h] fractions of trim box",
+    "sizePt": "[default,min,max] points at 300 dpi"
+  },
+  "print": {
+    "trimIn": [
+      5.5,
+      8.5
+    ],
+    "dpi": 300,
+    "bleedIn": 0.125,
+    "safeIn": 0.25
+  },
+  "guides": {
+    "flyer": {
+      "units": "fractions of trim box",
+      "trimPx": [
+        1650.0,
+        2550.0
+      ],
+      "dpi": 300,
+      "bleed": [
+        -0.02273,
+        -0.01471,
+        1.04545,
+        1.02941
+      ],
+      "trim": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "safe": [
+        0.04545,
+        0.02941,
+        0.90909,
+        0.94118
+      ],
+      "safeMarginPx": {
+        "l": 75.0,
+        "t": 75.0,
+        "r": 75.0,
+        "b": 75.0
+      },
+      "bleedIn": 0.125,
+      "trimIn": [
+        5.5,
+        8.5
+      ],
+      "safeMarginIn": {
+        "l": 0.25,
+        "t": 0.25,
+        "r": 0.25,
+        "b": 0.25
+      }
+    }
+  },
+  "graphic": {
+    "id": "graphic",
+    "range": {
+      "move": {
+        "min": -0.02,
+        "max": 0.08,
+        "step": 0.01,
+        "meaning": "slide bands along the diagonal; positive = away from text"
+      },
+      "rotate": {
+        "min": -4,
+        "max": 4,
+        "step": 0.5,
+        "unit": "deg"
+      }
+    },
+    "default": {
+      "front": {
+        "move": 0.3,
+        "angle": 58
+      }
+    }
+  },
+  "fields": {
+    "contacts": {
+      "order": [
+        "phone",
+        "email",
+        "website",
+        "address"
+      ],
+      "addable": [
+        "phone2",
+        "email2",
+        "instagram",
+        "fax"
+      ],
+      "removable": true,
+      "reorderable": true,
+      "icons": {
+        "phone": "phone",
+        "phone2": "phone",
+        "email": "mail",
+        "email2": "mail",
+        "website": "globe",
+        "address": "pin",
+        "instagram": "camera",
+        "fax": "phone"
+      }
+    }
+  },
+  "layouts": {
+    "flyer": {
+      "trimPx": [
+        1650.0,
+        2550.0
+      ],
+      "front": {
+        "base": "base/flyer-front.png",
+        "baseSvg": "base/flyer-front.svg",
+        "zones": {
+          "logo": {
+            "type": "image",
+            "box": [
+              0.08,
+              0.05,
+              0.2,
+              0.12
+            ],
+            "fit": "contain",
+            "sampleColor": "#D9B25A"
+          },
+          "company": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.18,
+              0.42,
+              0.03
+            ],
+            "field": "company",
+            "font": "Anton",
+            "sizePt": [
+              16,
+              10,
+              22
+            ],
+            "color": "#D9B25A",
+            "align": "left",
+            "tracking": 0.06,
+            "case": "upper"
+          },
+          "headline": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.36,
+              0.7,
+              0.07
+            ],
+            "field": "headline",
+            "font": "Anton",
+            "sizePt": [
+              44,
+              22,
+              56
+            ],
+            "color": "#D9B25A",
+            "align": "left",
+            "tracking": 0.02,
+            "case": "upper"
+          },
+          "subhead": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.435,
+              0.84,
+              0.03
+            ],
+            "field": "subhead",
+            "font": "Poppins-Light",
+            "sizePt": [
+              13,
+              9,
+              16
+            ],
+            "color": "#EDE7D6",
+            "align": "left",
+            "tracking": 0.04
+          },
+          "body": {
+            "type": "paragraph",
+            "box": [
+              0.08,
+              0.48,
+              0.84,
+              0.13
+            ],
+            "align": "left",
+            "lineHeight": 1.4,
+            "field": "body",
+            "font": "Poppins-Light",
+            "sizePt": [
+              11,
+              8,
+              13
+            ],
+            "color": "#EDE7D6"
+          },
+          "offer": {
+            "type": "text",
+            "box": [
+              0.08,
+              0.625,
+              0.84,
+              0.035
+            ],
+            "field": "offer",
+            "font": "Poppins-Medium",
+            "sizePt": [
+              15,
+              10,
+              18
+            ],
+            "color": "#D9B25A",
+            "align": "left"
+          },
+          "divider": {
+            "type": "line",
+            "box": [
+              0.08,
+              0.68,
+              0.2,
+              0.004
+            ],
+            "strokePt": 1.2,
+            "color": "#D9B25A"
+          },
+          "contacts": {
+            "type": "stack",
+            "box": [
+              0.08,
+              0.71,
+              0.55,
+              0.22
+            ],
+            "rowMaxH": 0.044,
+            "maxRows": 5,
+            "icon": {
+              "side": "left",
+              "diameter": 0.62,
+              "strokePt": 1.1733333333333333,
+              "color": "#D9B25A"
+            },
+            "text": {
+              "font": "Poppins-Regular",
+              "sizePt": [
+                11,
+                8,
+                12
+              ],
+              "color": "#EDE7D6",
+              "align": "left"
+            }
+          },
+          "qr": {
+            "type": "qr",
+            "box": [
+              0.68,
+              0.73,
+              0.0,
+              0.17
+            ],
+            "optional": true,
+            "defaultStyle": "light",
+            "styles": [
+              "dark",
+              "light",
+              "box"
+            ],
+            "colors": {
+              "dark": [
+                "#141414"
+              ],
+              "light": [
+                "#E2C27A",
+                "#FFFFFF"
+              ],
+              "plate": [
+                "#FFFFFF"
+              ]
+            },
+            "allowedStyles": [
+              "light",
+              "box"
+            ],
+            "blockedStyles": [
+              "dark"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rules": {
+    "safeMargin": "all text, logo, icons and QR inside the safe box (>= 0.5 cm on print pieces); background, bands and strips run to the bleed edge",
+    "dragClamp": "editor-core.js clampToSafe()",
+    "noOverlap": "editor-core.js moveElement(); reserved zones are locked",
+    "overflow": "single lines shrink to min size; paragraphs wrap then shrink; still too long -> flagged, export blocked, text clipped to zone",
+    "qr": "three styles; only styles in allowedStyles are offered (contrast >= 4:1 and scanned in test)"
+  }
+}

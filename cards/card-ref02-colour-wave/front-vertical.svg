@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="675.0" height="1125.0" viewBox="0 0 675.0 1125.0">
+<!-- Elmori ref-02 Colour Wave | front | v | wave=ruby paper=white accent=gold | no text, no logo -->
+<defs>
+<linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="675" y2="1125"><stop offset="0.000" stop-color="#b8384a" stop-opacity="1.0"/><stop offset="0.500" stop-color="#9b1c2e" stop-opacity="1.0"/><stop offset="1.000" stop-color="#5e0f1b" stop-opacity="1.0"/></linearGradient>
+<radialGradient id="field" cx="236" cy="450" r="1012" gradientUnits="userSpaceOnUse"><stop offset="0.000" stop-color="#b8384a" stop-opacity="1.0"/><stop offset="0.500" stop-color="#9b1c2e" stop-opacity="1.0"/><stop offset="1.000" stop-color="#5e0f1b" stop-opacity="1.0"/></radialGradient>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="675" y2="1125"><stop offset="0.000" stop-color="#6b4c18" stop-opacity="1.0"/><stop offset="0.083" stop-color="#a07a2c" stop-opacity="1.0"/><stop offset="0.167" stop-color="#d8b25a" stop-opacity="1.0"/><stop offset="0.250" stop-color="#fff0b8" stop-opacity="1.0"/><stop offset="0.333" stop-color="#f0cf7c" stop-opacity="1.0"/><stop offset="0.417" stop-color="#b98d34" stop-opacity="1.0"/><stop offset="0.500" stop-color="#6e5019" stop-opacity="1.0"/><stop offset="0.583" stop-color="#b98d34" stop-opacity="1.0"/><stop offset="0.667" stop-color="#f0cf7c" stop-opacity="1.0"/><stop offset="0.750" stop-color="#fff0b8" stop-opacity="1.0"/><stop offset="0.833" stop-color="#d8b25a" stop-opacity="1.0"/><stop offset="0.917" stop-color="#a07a2c" stop-opacity="1.0"/><stop offset="1.000" stop-color="#6b4c18" stop-opacity="1.0"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+<clipPath id="bleed"><rect width="675.0" height="1125.0"/></clipPath>
+</defs>
+<g clip-path="url(#bleed)">
+  <rect id="background" width="675.0" height="1125.0" fill="url(#field)"/>
+  <g id="graphic" transform="translate(0.0,0.0) rotate(0.00,337.5,562.5)">
+    <path id="wave-tint" d="M-34.5,846.0 C7.5,835.5 139.5,784.8 217.5,783.0 C295.5,781.2 351.5,835.5 433.5,835.5 C515.5,835.5 663.5,791.8 709.5,783.0 L5400.0,5400.0 L-5400.0,5400.0 Z" fill="#FFFFFF" opacity="0.22"/>
+    <path id="wave-shadow" d="M-34.5,898.5 C7.5,888.0 139.5,837.2 217.5,835.5 C295.5,833.8 351.5,888.0 433.5,888.0 C515.5,888.0 663.5,844.2 709.5,835.5 L5400.0,5400.0 L-5400.0,5400.0 Z" fill="#000" opacity="0.28" filter="url(#soft)" transform="translate(0.0,-8.0)"/>
+    <path id="wave-main" d="M-34.5,898.5 C7.5,888.0 139.5,837.2 217.5,835.5 C295.5,833.8 351.5,888.0 433.5,888.0 C515.5,888.0 663.5,844.2 709.5,835.5 L5400.0,5400.0 L-5400.0,5400.0 Z" fill="#FFFFFF"/>
+    <path id="wave-line" d="M-34.5,898.5 C7.5,888.0 139.5,837.2 217.5,835.5 C295.5,833.8 351.5,888.0 433.5,888.0 C515.5,888.0 663.5,844.2 709.5,835.5" fill="none" stroke="url(#metal)" stroke-width="5"/>
+  </g>
+</g>
+</svg>

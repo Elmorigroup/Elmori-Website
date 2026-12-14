@@ -4,9 +4,9 @@ Open /index.html#business-cards on the static site. Each design directory contai
 
 Run the supplied geometry checks from the repository root.
 
-    for file in cards/*/template.json; do node tests/editor-core.test.js "$file"; done
+    for file in cards/*/template.json cards/family/*/template.json; do node tests/editor-core.test.js "$file"; done
 
-Serve the repository with python -m http.server 8030 --bind 127.0.0.1 and run python tests/business-cards.py with Playwright and Chromium installed.
+Serve the repository with python -m http.server 8030 --bind 127.0.0.1 and run python tests/business-cards.py and python tests/family.py with Playwright and Chromium installed.
 
 ## QR dependencies
 
@@ -17,3 +17,5 @@ To reproduce qr.min.js, install qrcode-generator@2.0.4, jsqr@1.4.0 and esbuild@0
     window.cardQR = { qr, scan };
 
 The locally hosted Latin fonts are from Fontsource. Licences are included alongside the files.
+
+The fourth card uses the supplied SVG wave gradients and palette. The matching Black & Gold Diagonal editors use /index.html?family=flyer#business-cards and the same URL pattern for folder, rollup, letterhead, envelope, post and story. Each reads its own trim, bleed, resolution, safe margins and editable zones. Previews render live from text-free artwork. Reserved postal zones stay fixed.

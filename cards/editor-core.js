@@ -41,8 +41,9 @@
 
   // Move one element by (dx, dy). Clamped to the safe box; never lands on another element.
   // Tries the full move, then each axis alone, then the furthest collision-free point along the path.
-  function moveElement(elements, id, dx, dy, safe, gap = 0) {
+  function moveElement(elements, id, dx, dy, safe, gap = 0, locked = []) {
     const cur = elements[id];
+    if (locked.includes(id)) return cur; // reserved areas (postage, barcode) never move
     const cand = (fx, fy) => clampToSafe([cur[0] + dx * fx, cur[1] + dy * fy, cur[2], cur[3]], safe);
     for (const [fx, fy] of [[1, 1], [1, 0], [0, 1]]) {
       const b = cand(fx, fy);
@@ -59,8 +60,9 @@
   }
 
   // Resize keeps the top-left anchor and is clamped the same way.
-  function resizeElement(elements, id, newW, newH, safe, gap = 0) {
+  function resizeElement(elements, id, newW, newH, safe, gap = 0, locked = []) {
     const cur = elements[id];
+    if (locked.includes(id)) return cur;
     const b = clampToSafe([cur[0], cur[1], newW, newH], safe);
     if (collides(b, id, elements, gap)) return cur;
     elements[id] = b; return b;
@@ -75,6 +77,14 @@
     return out;
   }
 
-  const api = { safeBox, zoneRect, clampToSafe, overlaps, moveElement, resizeElement, elementsFromTemplate };
+  function lockedIds(template, layout, side) {
+    return Object.entries(template.layouts[layout][side].zones).filter(([, z]) => z.locked).map(([k]) => k);
+  }
+
+  function sidesOf(template, layout) {
+    return ['front', 'back'].filter(s => template.layouts[layout][s]);
+  }
+
+  const api = { lockedIds, sidesOf, safeBox, zoneRect, clampToSafe, overlaps, moveElement, resizeElement, elementsFromTemplate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ElmoriEditorCore = api;
 })(this);

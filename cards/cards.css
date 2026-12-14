@@ -171,3 +171,9 @@ main:has(#business-cards:target) > section {
   object-fit: contain;
   background: #eee;
 }
+#business-cards [hidden] { display: none; }
+.bc-form textarea { width: 100%; min-height: 6em; resize: vertical; font: inherit; }
+.bc-swatches button { width: 32px; height: 32px; border-radius: 50%; padding: 0; }
+@media (min-width: 1000px) {
+  .bc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
