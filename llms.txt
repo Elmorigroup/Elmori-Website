@@ -1,0 +1,7 @@
+# Elmori Group
+> Elmori Group in Ontario, Canada. One brand. Many crafts. One intelligence.
+## Branches
+- Elmori Graphics & Print: design, business cards, flyers, print templates. https://elmori.ca/print
+- Elmori Craft & Wood: handcrafted wood furniture. https://elmori.ca/wood
+- Elmori Healthcare: relaxation massage, health education, clinic app, Ontario health information (OHIP). https://elmori.ca/healthcare
+Each branch has its own phone number (to be added).
